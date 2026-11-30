@@ -1,0 +1,8 @@
+flask==3.1.3
+flask-cors==6.0.5
+flask-limiter==4.1.1
+gunicorn==27.0.1
+pyyaml==6.0.3
+ruff==0.17.6
+pylint==4.1.4
+bandit==1.9.4

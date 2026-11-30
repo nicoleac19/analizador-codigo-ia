@@ -1,0 +1,359 @@
+{
+ "version": "0.1",
+ "nota": "Los defectos fueron sembrados deliberadamente por el equipo. 'snippet' localiza la linea; la linea se resuelve automaticamente.",
+ "casos": [
+  {
+   "archivo": "python/py_syntax.py",
+   "lenguaje": "python",
+   "procedencia": "ia-claude",
+   "tipo": "sintaxis",
+   "semillas": [
+    {
+     "id": "E-PY-00",
+     "modulo": "errores",
+     "snippet": "for p in precios",
+     "desc": "Falta ':' en for",
+     "linea": 3
+    }
+   ]
+  },
+  {
+   "archivo": "python/py_errores.py",
+   "lenguaje": "python",
+   "procedencia": "ia-claude",
+   "tipo": "errores",
+   "semillas": [
+    {
+     "id": "E-PY-01",
+     "modulo": "errores",
+     "snippet": "sumaa / len",
+     "desc": "Nombre no definido 'sumaa'",
+     "linea": 9
+    },
+    {
+     "id": "E-PY-02",
+     "modulo": "errores",
+     "snippet": "eval(expresion)",
+     "desc": "Uso de eval sobre entrada externa",
+     "linea": 13
+    },
+    {
+     "id": "E-PY-03",
+     "modulo": "errores",
+     "snippet": "cursor.execute(f\"SELECT",
+     "desc": "SQL construido con f-string (inyeccion)",
+     "linea": 18
+    },
+    {
+     "id": "E-PY-04",
+     "modulo": "errores",
+     "snippet": "os.getcwdd()",
+     "desc": "Funcion inexistente os.getcwdd",
+     "linea": 23
+    },
+    {
+     "id": "E-PY-05",
+     "modulo": "errores",
+     "snippet": "temporal = 42",
+     "desc": "Variable asignada y nunca usada",
+     "linea": 27
+    }
+   ]
+  },
+  {
+   "archivo": "python/py_malas_practicas.py",
+   "lenguaje": "python",
+   "procedencia": "ia-claude",
+   "tipo": "malas_practicas",
+   "semillas": [
+    {
+     "id": "B-PY-01",
+     "modulo": "malas_practicas",
+     "snippet": "DB_PASSWORD =",
+     "desc": "Credencial escrita en el codigo",
+     "linea": 3
+    },
+    {
+     "id": "B-PY-02",
+     "modulo": "malas_practicas",
+     "snippet": "def p(d, t):",
+     "desc": "Nombres no descriptivos",
+     "linea": 6
+    },
+    {
+     "id": "B-PY-03",
+     "modulo": "malas_practicas",
+     "snippet": "if x[\"tipo\"] == t:",
+     "fin_snippet": "r.append(",
+     "desc": "Anidamiento condicional profundo",
+     "linea": 9,
+     "linea_fin": 13
+    },
+    {
+     "id": "B-PY-04",
+     "modulo": "malas_practicas",
+     "snippet": "def reporte_compras",
+     "fin_snippet": "return total\n\n\ndef cargar",
+     "desc": "Funcion duplicada de reporte_ventas",
+     "linea": 29,
+     "linea_fin": 38
+    },
+    {
+     "id": "B-PY-05",
+     "modulo": "malas_practicas",
+     "snippet": "    except:",
+     "desc": "except desnudo que oculta errores",
+     "linea": 46
+    }
+   ]
+  },
+  {
+   "archivo": "python/py_limpio.py",
+   "lenguaje": "python",
+   "procedencia": "ia-claude",
+   "tipo": "limpio",
+   "semillas": []
+  },
+  {
+   "archivo": "python/py_estilo_ia.py",
+   "lenguaje": "python",
+   "procedencia": "ia-claude",
+   "tipo": "estilo_ia",
+   "semillas": []
+  },
+  {
+   "archivo": "php/php_sintaxis.php",
+   "lenguaje": "php",
+   "procedencia": "ia-claude",
+   "tipo": "sintaxis",
+   "semillas": [
+    {
+     "id": "E-PHP-00",
+     "modulo": "errores",
+     "snippet": "$resultado = $a + $b",
+     "desc": "Falta ';'",
+     "linea": 3
+    }
+   ]
+  },
+  {
+   "archivo": "php/php_errores.php",
+   "lenguaje": "php",
+   "procedencia": "ia-claude",
+   "tipo": "errores",
+   "semillas": [
+    {
+     "id": "E-PHP-01",
+     "modulo": "errores",
+     "snippet": "count($valoress)",
+     "desc": "Variable no definida $valoress",
+     "linea": 8
+    },
+    {
+     "id": "E-PHP-02",
+     "modulo": "errores",
+     "snippet": "mysqli_query($conexion",
+     "desc": "SQL concatenado con $_GET (inyeccion)",
+     "linea": 14
+    },
+    {
+     "id": "E-PHP-03",
+     "modulo": "errores",
+     "snippet": "funcionInexistente(",
+     "desc": "Llamada a funcion inexistente",
+     "linea": 19
+    },
+    {
+     "id": "E-PHP-04",
+     "modulo": "errores",
+     "snippet": "$a / 0",
+     "desc": "Division entre cero constante",
+     "linea": 24
+    }
+   ]
+  },
+  {
+   "archivo": "php/php_malas_practicas.php",
+   "lenguaje": "php",
+   "procedencia": "ia-claude",
+   "tipo": "malas_practicas",
+   "semillas": [
+    {
+     "id": "B-PHP-01",
+     "modulo": "malas_practicas",
+     "snippet": "$password =",
+     "desc": "Credencial escrita en el codigo",
+     "linea": 2
+    },
+    {
+     "id": "B-PHP-02",
+     "modulo": "malas_practicas",
+     "snippet": "function f($a, $b)",
+     "desc": "Nombres no descriptivos",
+     "linea": 4
+    },
+    {
+     "id": "B-PHP-03",
+     "modulo": "malas_practicas",
+     "snippet": "if ($i > 0) {",
+     "fin_snippet": "$x[] =",
+     "desc": "Anidamiento condicional profundo",
+     "linea": 8,
+     "linea_fin": 12
+    },
+    {
+     "id": "B-PHP-04",
+     "modulo": "malas_practicas",
+     "snippet": "function totalCompras",
+     "fin_snippet": "return $t;\n}\n",
+     "desc": "Funcion duplicada de totalVentas",
+     "linea": 31,
+     "linea_fin": 38
+    },
+    {
+     "id": "B-PHP-05",
+     "modulo": "malas_practicas",
+     "snippet": "$b == true",
+     "desc": "Comparacion redundante con true",
+     "linea": 9
+    }
+   ]
+  },
+  {
+   "archivo": "php/php_limpio.php",
+   "lenguaje": "php",
+   "procedencia": "ia-claude",
+   "tipo": "limpio",
+   "semillas": []
+  },
+  {
+   "archivo": "php/php_estilo_ia.php",
+   "lenguaje": "php",
+   "procedencia": "ia-claude",
+   "tipo": "estilo_ia",
+   "semillas": []
+  },
+  {
+   "archivo": "java/JavaSintaxis.java",
+   "lenguaje": "java",
+   "procedencia": "ia-claude",
+   "tipo": "sintaxis",
+   "semillas": [
+    {
+     "id": "E-JAVA-00",
+     "modulo": "errores",
+     "snippet": "int total = 0",
+     "desc": "Falta ';'",
+     "linea": 3
+    }
+   ]
+  },
+  {
+   "archivo": "java/JavaErrores.java",
+   "lenguaje": "java",
+   "procedencia": "ia-claude",
+   "tipo": "errores",
+   "semillas": [
+    {
+     "id": "E-JAVA-01",
+     "modulo": "errores",
+     "snippet": "int x = \"hola\"",
+     "desc": "Asignar String a int",
+     "linea": 6
+    },
+    {
+     "id": "E-JAVA-02",
+     "modulo": "errores",
+     "snippet": "if (n = 5)",
+     "desc": "Asignacion en condicion",
+     "linea": 11
+    },
+    {
+     "id": "E-JAVA-03",
+     "modulo": "errores",
+     "snippet": "texto.size()",
+     "desc": "Metodo inexistente en String",
+     "linea": 18
+    }
+   ]
+  },
+  {
+   "archivo": "java/JavaErrorFlujo.java",
+   "lenguaje": "java",
+   "procedencia": "ia-claude",
+   "tipo": "errores",
+   "semillas": [
+    {
+     "id": "E-JAVA-04",
+     "modulo": "errores",
+     "snippet": "public static int sinRetorno",
+     "fin_snippet": "    }\n}",
+     "desc": "Camino sin return",
+     "linea": 3,
+     "linea_fin": 7
+    }
+   ]
+  },
+  {
+   "archivo": "java/JavaMalasPracticas.java",
+   "lenguaje": "java",
+   "procedencia": "ia-claude",
+   "tipo": "malas_practicas",
+   "semillas": [
+    {
+     "id": "B-JAVA-01",
+     "modulo": "malas_practicas",
+     "snippet": "PASSWORD =",
+     "desc": "Credencial escrita en el codigo",
+     "linea": 6
+    },
+    {
+     "id": "B-JAVA-02",
+     "modulo": "malas_practicas",
+     "snippet": "public List<Double> p(",
+     "desc": "Nombres no descriptivos",
+     "linea": 8
+    },
+    {
+     "id": "B-JAVA-03",
+     "modulo": "malas_practicas",
+     "snippet": "if (t == 1) {",
+     "fin_snippet": "r.add(",
+     "desc": "Anidamiento condicional profundo",
+     "linea": 11,
+     "linea_fin": 15
+    },
+    {
+     "id": "B-JAVA-04",
+     "modulo": "malas_practicas",
+     "snippet": "public double totalCompras",
+     "fin_snippet": "return total;\n    }\n\n    public void cargar",
+     "desc": "Metodo duplicado de totalVentas",
+     "linea": 33,
+     "linea_fin": 39
+    },
+    {
+     "id": "B-JAVA-05",
+     "modulo": "malas_practicas",
+     "snippet": "} catch (Exception e) {",
+     "desc": "Bloque catch vacio",
+     "linea": 45
+    }
+   ]
+  },
+  {
+   "archivo": "java/JavaLimpio.java",
+   "lenguaje": "java",
+   "procedencia": "ia-claude",
+   "tipo": "limpio",
+   "semillas": []
+  },
+  {
+   "archivo": "java/JavaEstiloIA.java",
+   "lenguaje": "java",
+   "procedencia": "ia-claude",
+   "tipo": "estilo_ia",
+   "semillas": []
+  }
+ ]
+}

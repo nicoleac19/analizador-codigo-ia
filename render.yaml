@@ -1,0 +1,15 @@
+# Blueprint de Render para el BACKEND (contenedor Docker). El frontend va en GitHub Pages.
+services:
+  - type: web
+    name: analizador-codigo-ia-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/ping
+    autoDeploy: true
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://nicoleac19.github.io
+      - key: RATE_LIMIT
+        value: 40 per minute

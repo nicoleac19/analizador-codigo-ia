@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investigación: análisis estático para detectar errores, malas prácticas e indicios de IA</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2a4a;--blue:#1f6feb;--green:#1e9e6a;--line:#d5dce6}
+body{margin:0;background:#f3f5f8;color:#17212e;font:17px/1.65 "Source Serif 4",Georgia,serif}
+nav{background:var(--navy);padding:.7rem 1.2rem;font:500 .95rem "IBM Plex Sans",sans-serif;display:flex;gap:1.2rem;flex-wrap:wrap}
+nav a{color:#cfe0f5;text-decoration:none}nav a:hover{color:#fff;text-decoration:underline}
+article{max-width:780px;margin:0 auto;padding:1rem 1.2rem 4rem;background:#fff;box-shadow:0 0 0 1px var(--line)}
+h1{font:600 1.9rem/1.2 "IBM Plex Sans",sans-serif;color:var(--navy);margin:1.5rem 0 .6rem}
+h2{font:600 1.3rem "IBM Plex Sans",sans-serif;color:var(--navy);margin:2.2rem 0 .5rem;border-bottom:2px solid var(--green);padding-bottom:.2rem}
+h3{font:600 1.05rem "IBM Plex Sans",sans-serif;margin:1.3rem 0 .3rem}
+table{border-collapse:collapse;width:100%;font:.88rem/1.4 "IBM Plex Sans",sans-serif;margin:.8rem 0}
+th,td{border:1px solid var(--line);padding:.4rem .55rem;text-align:left;vertical-align:top}th{background:#eaf0f8}
+pre{background:#0f1c2e;color:#e6edf6;padding:.8rem;border-radius:6px;overflow:auto;font:13px/1.45 "IBM Plex Mono",monospace}
+code{font-family:"IBM Plex Mono",monospace;font-size:.88em;background:#eef2f7;padding:0 .2rem}
+figcaption,.cap{font:.85rem "IBM Plex Sans",sans-serif;color:#5b6878}
+.note{background:#fff6e0;border:1px solid #efd08a;padding:.6rem .9rem;font:.92rem/1.5 "IBM Plex Sans",sans-serif;border-radius:6px}
+.try{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font:500 .88rem "IBM Plex Sans",sans-serif;padding:.35rem .9rem;border-radius:6px}
+.edit{border-bottom:1px dashed #5b6878}
+:focus-visible{outline:3px solid #ffb703}
+@media print{nav,.try{display:none}article{box-shadow:none}}
+</style></head><body>
+<nav><a href="index.html#inicio">Inicio</a><a href="investigacion.html"><b>Investigación</b></a><a href="index.html#analizador">Analizador de código</a><a href="index.html#fundamentos">Fundamentos teóricos</a><a href="index.html#tutorial">Tutorial y demostración</a><a href="index.html#integrantes">Integrantes y docente</a></nav>
+<article>
+<h1>Detección de errores, malas prácticas e indicios de asistencia de IA en código fuente PHP, Java y Python mediante análisis estático</h1>
+<p class="cap">Datos académicos (editables): Universidad <span class="edit" contenteditable>[completar]</span> · Facultad y escuela <span class="edit" contenteditable>[completar]</span> · Asignatura <span class="edit" contenteditable>[completar]</span> · Docente <span class="edit" contenteditable>[completar]</span> · Integrantes <span class="edit" contenteditable>[completar]</span> · Fecha: noviembre de 2026</p>
+<p><a class="try" href="index.html#analizador">Probar la herramienta descrita en este artículo</a></p>
+
+<h2>Resumen</h2>
+<p>El uso de asistentes de IA en programación plantea preguntas de calidad y de autoría. Este trabajo diseña e implementa una plataforma web que analiza código PHP, Java y Python sin ejecutarlo y entrega tres resultados diferenciados: indicios de asistencia de IA, errores y malas prácticas. La solución integra once herramientas de análisis estático existentes (Ruff, Pylint, Bandit, PHPStan, PHP_CodeSniffer, javac, PMD, Checkstyle, SpotBugs, entre otras), un catálogo de 47 tipos de regla que separa errores de malas prácticas, reglas propias para lo que las herramientas no cubren por defecto, y un estimador de indicios de IA basado en rasgos observables. En los experimentos, las herramientas con configuración estándar cubrieron bien los errores (15 de 16 sembrados) pero mal las malas prácticas (3 de 15 de forma completa); las reglas propias cerraron esa brecha en el corpus de desarrollo. Sobre archivos externos, de 15 errores reportados 10 fueron correctos y 4 discutibles. El estimador de IA dio indicios bajos en 8 de 8 archivos públicos anteriores a 2021, pero también en 3 de 3 programas de IA escritos con estilo natural (3 %, 7 % y 14 %): solo detecta rasgos de código poco revisado, no autoría.</p>
+<p><b>Palabras clave:</b> análisis estático, calidad de software, malas prácticas, código generado por IA, PHP, Java, Python.</p>
+
+<h2>1. Introducción</h2>
+<p>Los asistentes de generación de código se usan ampliamente, y su salida no siempre es correcta ni segura: en un estudio con 89 escenarios y 1 689 programas, aproximadamente el 40 % del código generado por Copilot resultó vulnerable (Pearce et al., 2021). Esto vuelve necesario revisar el código con independencia de su origen. A la vez, en entornos académicos interesa saber si un programa fue asistido por IA, aunque la detección de autoría por código es un problema abierto (Shi et al., 2024). Este trabajo no pretende resolver la autoría: ofrece una herramienta verificable que informa errores, malas prácticas y una estimación de indicios de IA con sus limitaciones.</p>
+
+<h2>2. Planteamiento del problema</h2>
+<p><b>Problema general:</b> ¿cómo evaluar de forma explicable y reproducible la calidad de un programa y la posible asistencia de IA a partir de su código fuente? <b>Preguntas:</b> (P1) ¿Cómo identificar indicios de generación o asistencia de IA? (P2) ¿Qué técnicas y herramientas detectan errores? (P3) ¿Cómo identificar malas prácticas que afectan la calidad y mantenibilidad? <b>Justificación:</b> los equipos y docentes necesitan revisar volúmenes de código que no pueden auditar manualmente, y las herramientas existentes están dispersas por lenguaje y mezclan errores con observaciones de estilo, lo que genera ruido (Johnson et al., 2013).</p>
+
+<h2>3. Objetivos</h2>
+<p><b>General:</b> implementar y evaluar una plataforma web de análisis estático para PHP, Java y Python. <b>Específicos:</b> (O1) estimar indicios de asistencia de IA mediante rasgos observables y explicar el resultado; (O2) detectar errores con herramientas especializadas por lenguaje; (O3) detectar malas prácticas con herramientas y reglas propias; (O4) evaluar los tres módulos por separado con casos de procedencia conocida.</p>
+
+<h2>4. Marco teórico</h2>
+<ul>
+<li><b>Análisis estático vs. dinámico.</b> El estático examina el código sin ejecutarlo (por ejemplo, detectar <code>return sumaa / len(v)</code> con <code>sumaa</code> no definida); el dinámico observa el programa en ejecución y requiere casos de prueba. Se eligió el estático para no ejecutar código del usuario.</li>
+<li><b>Errores vs. malas prácticas.</b> Un error es un defecto que puede causar fallo o vulnerabilidad (<code>eval(entrada)</code>); una mala práctica funciona, pero reduce la mantenibilidad (una función de 60 líneas o una contraseña escrita en el código).</li>
+<li><b>Complejidad ciclomática.</b> Número de caminos linealmente independientes de un programa, <i>v = e − n + 2p</i> (McCabe, 1976). Un <code>if</code> simple suma 1.</li>
+<li><b>Clean Code, DRY y KISS.</b> Nombres que expresan intención, no repetir lógica (DRY) y preferir soluciones simples (KISS). Dos funciones casi idénticas violan DRY.</li>
+<li><b>SOLID.</b> Por ejemplo, declarar <code>ArrayList</code> en lugar de <code>List</code> acopla el código a una implementación (inversión de dependencias).</li>
+<li><b>Código generado por IA.</b> El código de modelos tiende a ser más conciso, natural y con menor diversidad de tokens que el humano (Shi et al., 2024). Esto sustenta rasgos medibles, pero no prueba autoría.</li>
+</ul>
+
+<h2>5. Antecedentes</h2>
+<table><tr><th>Trabajo</th><th>Problema y método</th><th>Resultado principal</th><th>Relación con este proyecto</th></tr>
+<tr><td>Pearce et al. (2021)</td><td>Seguridad del código de Copilot; 89 escenarios sobre debilidades CWE, análisis automático (CodeQL) y manual</td><td>1 689 programas; ≈40 % vulnerables</td><td>Justifica revisar con herramientas de seguridad (Módulo 2)</td></tr>
+<tr><td>Shi et al. (2024)</td><td>Detección de código de máquina vs. humano; análisis de diversidad léxica, concisión y naturalidad; método DetectCodeGPT</td><td>Supera a métodos previos en 7,6 % de AUC</td><td>Fundamenta el Módulo 1; su método usa modelos de lenguaje y es más sofisticado que nuestros rasgos</td></tr>
+<tr><td>Johnson et al. (2013)</td><td>Por qué no se usan herramientas estáticas; entrevistas a 20 desarrolladores</td><td>Los falsos positivos y la forma de presentar las alertas son barreras</td><td>Motiva el catálogo que filtra ruido y explica cada hallazgo</td></tr>
+<tr><td>McCabe (1976)</td><td>Medida de complejidad basada en grafos de control</td><td>Complejidad ciclomática</td><td>Base de las reglas de complejidad (Módulo 3)</td></tr></table>
+
+<h2>6. Metodología</h2>
+<p>(1) Requerimientos del enunciado; (2) selección de herramientas por lenguaje; (3) diseño de arquitectura; (4) implementación de módulos; (5) evaluación de línea base con herramientas estándar; (6) reglas propias para las brechas; (7) corpus de prueba y pruebas automatizadas; (8) experimentos y revisión manual.</p>
+<figure><pre>Navegador (GitHub Pages)  ──HTTPS/JSON──►  API Flask
+                                              │ validación (extensión, UTF-8, tamaño)
+                                              ▼
+                                  adaptador por lenguaje ─► herramientas (sin ejecutar el código)
+                                              │
+                                  catálogo de reglas (rules.yaml): módulo, categoría, gravedad
+                                              ▼
+              Módulo 1: indicios de IA │ Módulo 2: errores │ Módulo 3: malas prácticas</pre>
+<figcaption>Figura 1. Arquitectura. El código se escribe en un directorio temporal que se elimina al terminar y nunca se ejecuta.</figcaption></figure>
+
+<h2>7. Desarrollo de la solución</h2>
+<table><tr><th>Lenguaje</th><th>Errores (Módulo 2)</th><th>Malas prácticas (Módulo 3)</th></tr>
+<tr><td>Python</td><td><code>ast</code>, Ruff 0.17.6, Pylint 4.1.4, Bandit 1.9.4</td><td>Ruff, Pylint, reglas propias</td></tr>
+<tr><td>PHP 8.3.6</td><td><code>php -l</code>, PHPStan 2.3.7, regla propia de inyección SQL</td><td>PHP_CodeSniffer 4.0.4, reglas propias</td></tr>
+<tr><td>Java 21</td><td><code>javac</code>, SpotBugs 4.10.5</td><td>PMD 7.30.0, Checkstyle 14.4.0, reglas propias</td></tr></table>
+<p><b>Separación de módulos.</b> El catálogo asigna cada regla a un solo módulo. Criterio: una vulnerabilidad explotable va a Errores; una práctica insegura o de diseño (credencial escrita en el código, <code>catch</code> vacío) va a Malas prácticas. Reglas equivalentes de distintas herramientas se deduplican.</p>
+<p><b>Reglas propias</b> (heurísticas documentadas, no análisis de flujo completo): credenciales en el código, nombres de una letra, anidamiento mayor de 3 niveles, duplicación de funciones (similitud ≥ 90 % tras normalizar identificadores), funciones de más de 40 líneas, comparaciones con <code>true/false</code> e inyección SQL en PHP y Java.</p>
+<p><b>Módulo 1.</b> Seis rasgos con peso provisional: comentarios que repiten el código (35 %), uniformidad estructural (20 %), densidad de comentarios (15 %), nombres genéricos (15 %), comentarios que citan elementos inexistentes (10 %) y mezcla de convenciones (5 %). El resultado es un porcentaje, un nivel (bajo &lt; 30, medio 30–59, alto ≥ 60), la evidencia por línea y una explicación de limitaciones.</p>
+<p><b>Dependencias faltantes.</b> Si un archivo usa clases que no se subieron, el error se clasifica como «contexto no disponible» y no como defecto; la interfaz acepta varios archivos que se compilan juntos.</p>
+<p class="note">[Insertar capturas reales de la interfaz y del panel de resultados aquí]</p>
+<p><a class="try" href="index.html#analizador">Abrir el analizador</a></p>
+
+<h2>8. Experimentos y resultados</h2>
+<h3>8.1 Línea base con herramientas estándar</h3>
+<p>Se sembraron 31 defectos en 16 casos (16 errores, 15 malas prácticas), con la línea de cada uno documentada en un manifiesto. Con la configuración por defecto, las herramientas detectaron 15 de 16 errores (no detectaron la inyección SQL en PHP) y solo 3 de 15 malas prácticas de forma completa, más 2 parciales. Las que fallaron: credenciales (salvo Bandit), nombres poco descriptivos, anidamiento profundo y duplicación. También se observó que <code>javac</code> no reporta un <code>missing return</code> si hay errores de tipos en el mismo archivo.</p>
+<h3>8.2 Corpus de desarrollo (no es una medida de generalización)</h3>
+<p>Tras añadir las reglas propias, se detectaron los 31 defectos (coincidencia por módulo, tipo de regla y línea). Este resultado es optimista: las reglas se escribieron después de ver qué fallaba en esos mismos archivos. Los 3 casos limpios dieron 0 hallazgos.</p>
+<h3>8.3 Archivos externos (revisión manual)</h3>
+<p>Sobre 8 archivos de repositorios públicos con último commit anterior a 2021 (licencia MIT) y 3 recientes, el analizador reportó 15 errores. Revisados a mano: 10 correctos (por ejemplo <code>pickle.load</code> inseguro y variables asignadas solo dentro de <code>if</code>), 4 discutibles (<code>Scanner</code> sin cerrar, luego reclasificados como mala práctica) y 1 falso positivo (sintaxis válida en versiones de PHP más nuevas que la usada). Precisión: 67 % (estricta) a 93 % (permisiva). Solo hubo una revisora, y no se midió la omisión de errores reales.</p>
+<h3>8.4 Indicios de IA</h3>
+<table><tr><th>Conjunto</th><th>Archivos</th><th>Indicios</th><th>Lectura</th></tr>
+<tr><td>Público anterior a 2021</td><td>8</td><td>1 % a 24 %, todos «bajo»</td><td>Consistente con autoría humana probable (no verificable)</td></tr>
+<tr><td>Corpus de desarrollo con comentarios redundantes</td><td>3</td><td>72 %, 65 %, 74 %</td><td>Circular: los diseñamos con esos rasgos</td></tr>
+<tr><td>Programas de IA con estilo natural (docstrings, tipos)</td><td>3</td><td>3 %, 7 %, 14 %</td><td><b>No detectados</b> (0 de 3)</td></tr></table>
+<h3>8.5 Pruebas de calidad</h3>
+<p>Se implementaron 40 pruebas automatizadas (CP-001 a CP-063): validación de entradas, errores, degradación si una herramienta falla, servidor ocupado y seguridad. Todas pasan. Se verificó que código con <code>os.system</code>, <code>file_put_contents</code> y bloques estáticos de Java que escriben archivos no se ejecuta, y que los directorios temporales se eliminan. El límite de peticiones (HTTP 429) se comprobó manualmente.</p>
+
+<h2>9. Discusión</h2>
+<p>Los errores se detectan bien con herramientas especializadas, pero las malas prácticas semánticas exigen reglas adicionales, lo que concuerda con la dificultad de ajustar herramientas estáticas al contexto (Johnson et al., 2013). El Módulo 1 detecta un estilo concreto (comentarios redundantes y plantillas), no la IA en general: el código de IA bien estructurado no presenta esos rasgos, y un humano cuidadoso produce código similar. Por eso el resultado se presenta como estimación y no como veredicto. <b>Limitaciones:</b> corpus pequeño y diseñado por el equipo; clase humana no verificable; una sola revisora; reglas propias heurísticas (la duplicación solo compara funciones del mismo archivo); no hay análisis de flujo de datos, por lo que las vulnerabilidades cubiertas son pocas frente a herramientas comerciales; los resultados de PHP dependen de la versión del intérprete. <b>Mejoras futuras:</b> corpus mayor y independiente, revisión por dos personas, detección basada en modelos de lenguaje (Shi et al., 2024) y análisis de flujo de datos.</p>
+
+<h2>10. Conclusiones</h2>
+<ol><li><b>O1:</b> es posible medir rasgos asociados a código asistido por IA, pero la estimación es limitada: detectó código con comentarios redundantes y no detectó 3 de 3 programas de IA con estilo natural.</li>
+<li><b>O2:</b> las herramientas especializadas por lenguaje detectan casi todos los errores sembrados; en archivos externos la precisión fue de 67 % a 93 %.</li>
+<li><b>O3:</b> las herramientas estándar solo cubrieron parte de las malas prácticas; las reglas propias fueron necesarias.</li>
+<li><b>O4:</b> los tres módulos se evaluaron por separado; las cifras del corpus de desarrollo no deben leerse como rendimiento general.</li></ol>
+
+<h2>11. Referencias</h2>
+<p>Johnson, B., Song, Y., Murphy-Hill, E., &amp; Bowdidge, R. (2013). Why don't software developers use static analysis tools to find bugs? <i>Proceedings of the 35th International Conference on Software Engineering (ICSE)</i>, 672–681. IEEE.</p>
+<p>McCabe, T. J. (1976). A complexity measure. <i>IEEE Transactions on Software Engineering, SE-2</i>(4), 308–320. <a href="https://doi.org/10.1109/TSE.1976.233837">https://doi.org/10.1109/TSE.1976.233837</a></p>
+<p>Pearce, H., Ahmad, B., Tan, B., Dolan-Gavitt, B., &amp; Karri, R. (2021). <i>Asleep at the keyboard? Assessing the security of GitHub Copilot's code contributions</i> (arXiv:2108.09293). <a href="https://arxiv.org/abs/2108.09293">https://arxiv.org/abs/2108.09293</a></p>
+<p>Shi, Y., Zhang, H., Wan, C., &amp; Gu, X. (2024). <i>Between lines of code: Unraveling the distinct patterns of machine and human programmers</i> (arXiv:2401.06461). <a href="https://arxiv.org/abs/2401.06461">https://arxiv.org/abs/2401.06461</a></p>
+<p class="note">Las herramientas citadas se usaron en las versiones indicadas en la sección 7. Esta lista incluye solo trabajos cuya existencia y datos se verificaron; faltan antecedentes sobre SonarQube y calidad de código generado, que se agregarán tras verificarlos.</p>
+
+<h2>12. Anexos</h2>
+<p>A. Casos de prueba (16 casos sembrados, 8 archivos externos con atribución y licencia, 3 programas de IA independientes). B. Configuración de herramientas (<code>rules.yaml</code>, <code>pmd_lab.xml</code>, <code>checkstyle_lab.xml</code>, <code>phpcs_lab.xml</code>). C. Pruebas automatizadas CP-001 a CP-063. D. Manual de usuario y capturas: <span class="edit" contenteditable>[completar]</span>. E. Uso de IA en el desarrollo: este proyecto se construyó con asistencia de Claude (Anthropic); <span class="edit" contenteditable>[declarar según lo pida el docente]</span>.</p>
+</article></body></html>

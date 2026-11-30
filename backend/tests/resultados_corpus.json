@@ -1,0 +1,895 @@
+{
+ "semillas": [
+  {
+   "id": "E-PY-00",
+   "archivo": "python/py_syntax.py",
+   "modulo": "errores",
+   "detectado": true,
+   "regla": "syntax",
+   "herramientas": "ast",
+   "linea_semilla": [
+    3,
+    3
+   ],
+   "linea_reportada": 3,
+   "desc": "Falta ':' en for"
+  },
+  {
+   "id": "E-PY-01",
+   "archivo": "python/py_errores.py",
+   "modulo": "errores",
+   "detectado": true,
+   "regla": "undefined-name",
+   "herramientas": "ruff, pylint",
+   "linea_semilla": [
+    9,
+    9
+   ],
+   "linea_reportada": 9,
+   "desc": "Nombre no definido 'sumaa'"
+  },
+  {
+   "id": "E-PY-02",
+   "archivo": "python/py_errores.py",
+   "modulo": "errores",
+   "detectado": true,
+   "regla": "dangerous-eval",
+   "herramientas": "bandit",
+   "linea_semilla": [
+    13,
+    13
+   ],
+   "linea_reportada": 13,
+   "desc": "Uso de eval sobre entrada externa"
+  },
+  {
+   "id": "E-PY-03",
+   "archivo": "python/py_errores.py",
+   "modulo": "errores",
+   "detectado": true,
+   "regla": "sql-injection",
+   "herramientas": "bandit",
+   "linea_semilla": [
+    18,
+    18
+   ],
+   "linea_reportada": 18,
+   "desc": "SQL construido con f-string (inyeccion)"
+  },
+  {
+   "id": "E-PY-04",
+   "archivo": "python/py_errores.py",
+   "modulo": "errores",
+   "detectado": true,
+   "regla": "no-member",
+   "herramientas": "pylint",
+   "linea_semilla": [
+    23,
+    23
+   ],
+   "linea_reportada": 23,
+   "desc": "Funcion inexistente os.getcwdd"
+  },
+  {
+   "id": "E-PY-05",
+   "archivo": "python/py_errores.py",
+   "modulo": "errores",
+   "detectado": true,
+   "regla": "unused-variable",
+   "herramientas": "ruff, pylint",
+   "linea_semilla": [
+    27,
+    27
+   ],
+   "linea_reportada": 27,
+   "desc": "Variable asignada y nunca usada"
+  },
+  {
+   "id": "B-PY-01",
+   "archivo": "python/py_malas_practicas.py",
+   "modulo": "malas_practicas",
+   "detectado": true,
+   "regla": "hardcoded-credential",
+   "herramientas": "bandit, custom",
+   "linea_semilla": [
+    3,
+    3
+   ],
+   "linea_reportada": 3,
+   "desc": "Credencial escrita en el codigo"
+  },
+  {
+   "id": "B-PY-02",
+   "archivo": "python/py_malas_practicas.py",
+   "modulo": "malas_practicas",
+   "detectado": true,
+   "regla": "non-descriptive-name",
+   "herramientas": "custom",
+   "linea_semilla": [
+    6,
+    6
+   ],
+   "linea_reportada": 6,
+   "desc": "Nombres no descriptivos"
+  },
+  {
+   "id": "B-PY-03",
+   "archivo": "python/py_malas_practicas.py",
+   "modulo": "malas_practicas",
+   "detectado": true,
+   "regla": "deep-nesting",
+   "herramientas": "custom",
+   "linea_semilla": [
+    9,
+    13
+   ],
+   "linea_reportada": 11,
+   "desc": "Anidamiento condicional profundo"
+  },
+  {
+   "id": "B-PY-04",
+   "archivo": "python/py_malas_practicas.py",
+   "modulo": "malas_practicas",
+   "detectado": true,
+   "regla": "duplicate-code",
+   "herramientas": "custom",
+   "linea_semilla": [
+    29,
+    38
+   ],
+   "linea_reportada": 29,
+   "desc": "Funcion duplicada de reporte_ventas"
+  },
+  {
+   "id": "B-PY-05",
+   "archivo": "python/py_malas_practicas.py",
+   "modulo": "malas_practicas",
+   "detectado": true,
+   "regla": "bare-except",
+   "herramientas": "ruff, pylint",
+   "linea_semilla": [
+    46,
+    46
+   ],
+   "linea_reportada": 46,
+   "desc": "except desnudo que oculta errores"
+  },
+  {
+   "id": "E-PHP-00",
+   "archivo": "php/php_sintaxis.php",
+   "modulo": "errores",
+   "detectado": true,
+   "regla": "syntax",
+   "herramientas": "php-l",
+   "linea_semilla": [
+    3,
+    3
+   ],
+   "linea_reportada": 4,
+   "desc": "Falta ';'"
+  },
+  {
+   "id": "E-PHP-01",
+   "archivo": "php/php_errores.php",
+   "modulo": "errores",
+   "detectado": true,
+   "regla": "undefined-name",
+   "herramientas": "phpstan",
+   "linea_semilla": [
+    8,
+    8
+   ],
+   "linea_reportada": 8,
+   "desc": "Variable no definida $valoress"
+  },
+  {
+   "id": "E-PHP-02",
+   "archivo": "php/php_errores.php",
+   "modulo": "errores",
+   "detectado": true,
+   "regla": "sql-injection",
+   "herramientas": "custom",
+   "linea_semilla": [
+    14,
+    14
+   ],
+   "linea_reportada": 14,
+   "desc": "SQL concatenado con $_GET (inyeccion)"
+  },
+  {
+   "id": "E-PHP-03",
+   "archivo": "php/php_errores.php",
+   "modulo": "errores",
+   "detectado": true,
+   "regla": "function-not-found",
+   "herramientas": "phpstan",
+   "linea_semilla": [
+    19,
+    19
+   ],
+   "linea_reportada": 19,
+   "desc": "Llamada a funcion inexistente"
+  },
+  {
+   "id": "E-PHP-04",
+   "archivo": "php/php_errores.php",
+   "modulo": "errores",
+   "detectado": true,
+   "regla": "invalid-operation",
+   "herramientas": "phpstan",
+   "linea_semilla": [
+    24,
+    24
+   ],
+   "linea_reportada": 24,
+   "desc": "Division entre cero constante"
+  },
+  {
+   "id": "B-PHP-01",
+   "archivo": "php/php_malas_practicas.php",
+   "modulo": "malas_practicas",
+   "detectado": true,
+   "regla": "hardcoded-credential",
+   "herramientas": "custom",
+   "linea_semilla": [
+    2,
+    2
+   ],
+   "linea_reportada": 2,
+   "desc": "Credencial escrita en el codigo"
+  },
+  {
+   "id": "B-PHP-02",
+   "archivo": "php/php_malas_practicas.php",
+   "modulo": "malas_practicas",
+   "detectado": true,
+   "regla": "non-descriptive-name",
+   "herramientas": "custom",
+   "linea_semilla": [
+    4,
+    4
+   ],
+   "linea_reportada": 4,
+   "desc": "Nombres no descriptivos"
+  },
+  {
+   "id": "B-PHP-03",
+   "archivo": "php/php_malas_practicas.php",
+   "modulo": "malas_practicas",
+   "detectado": true,
+   "regla": "deep-nesting",
+   "herramientas": "custom",
+   "linea_semilla": [
+    8,
+    12
+   ],
+   "linea_reportada": 10,
+   "desc": "Anidamiento condicional profundo"
+  },
+  {
+   "id": "B-PHP-04",
+   "archivo": "php/php_malas_practicas.php",
+   "modulo": "malas_practicas",
+   "detectado": true,
+   "regla": "duplicate-code",
+   "herramientas": "custom",
+   "linea_semilla": [
+    31,
+    38
+   ],
+   "linea_reportada": 31,
+   "desc": "Funcion duplicada de totalVentas"
+  },
+  {
+   "id": "B-PHP-05",
+   "archivo": "php/php_malas_practicas.php",
+   "modulo": "malas_practicas",
+   "detectado": true,
+   "regla": "redundant-bool-compare",
+   "herramientas": "custom",
+   "linea_semilla": [
+    9,
+    9
+   ],
+   "linea_reportada": 9,
+   "desc": "Comparacion redundante con true"
+  },
+  {
+   "id": "E-JAVA-00",
+   "archivo": "java/JavaSintaxis.java",
+   "modulo": "errores",
+   "detectado": true,
+   "regla": "syntax",
+   "herramientas": "javac",
+   "linea_semilla": [
+    3,
+    3
+   ],
+   "linea_reportada": 3,
+   "desc": "Falta ';'"
+  },
+  {
+   "id": "E-JAVA-01",
+   "archivo": "java/JavaErrores.java",
+   "modulo": "errores",
+   "detectado": true,
+   "regla": "type-error",
+   "herramientas": "javac",
+   "linea_semilla": [
+    6,
+    6
+   ],
+   "linea_reportada": 6,
+   "desc": "Asignar String a int"
+  },
+  {
+   "id": "E-JAVA-02",
+   "archivo": "java/JavaErrores.java",
+   "modulo": "errores",
+   "detectado": true,
+   "regla": "type-error",
+   "herramientas": "javac",
+   "linea_semilla": [
+    11,
+    11
+   ],
+   "linea_reportada": 11,
+   "desc": "Asignacion en condicion"
+  },
+  {
+   "id": "E-JAVA-03",
+   "archivo": "java/JavaErrores.java",
+   "modulo": "errores",
+   "detectado": true,
+   "regla": "symbol-not-found",
+   "herramientas": "javac",
+   "linea_semilla": [
+    18,
+    18
+   ],
+   "linea_reportada": 18,
+   "desc": "Metodo inexistente en String"
+  },
+  {
+   "id": "E-JAVA-04",
+   "archivo": "java/JavaErrorFlujo.java",
+   "modulo": "errores",
+   "detectado": true,
+   "regla": "missing-return",
+   "herramientas": "javac",
+   "linea_semilla": [
+    3,
+    7
+   ],
+   "linea_reportada": 7,
+   "desc": "Camino sin return"
+  },
+  {
+   "id": "B-JAVA-01",
+   "archivo": "java/JavaMalasPracticas.java",
+   "modulo": "malas_practicas",
+   "detectado": true,
+   "regla": "hardcoded-credential",
+   "herramientas": "custom",
+   "linea_semilla": [
+    6,
+    6
+   ],
+   "linea_reportada": 6,
+   "desc": "Credencial escrita en el codigo"
+  },
+  {
+   "id": "B-JAVA-02",
+   "archivo": "java/JavaMalasPracticas.java",
+   "modulo": "malas_practicas",
+   "detectado": true,
+   "regla": "non-descriptive-name",
+   "herramientas": "pmd, custom",
+   "linea_semilla": [
+    8,
+    8
+   ],
+   "linea_reportada": 8,
+   "desc": "Nombres no descriptivos"
+  },
+  {
+   "id": "B-JAVA-03",
+   "archivo": "java/JavaMalasPracticas.java",
+   "modulo": "malas_practicas",
+   "detectado": true,
+   "regla": "deep-nesting",
+   "herramientas": "custom",
+   "linea_semilla": [
+    11,
+    15
+   ],
+   "linea_reportada": 13,
+   "desc": "Anidamiento condicional profundo"
+  },
+  {
+   "id": "B-JAVA-04",
+   "archivo": "java/JavaMalasPracticas.java",
+   "modulo": "malas_practicas",
+   "detectado": true,
+   "regla": "duplicate-code",
+   "herramientas": "custom",
+   "linea_semilla": [
+    33,
+    39
+   ],
+   "linea_reportada": 33,
+   "desc": "Metodo duplicado de totalVentas"
+  },
+  {
+   "id": "B-JAVA-05",
+   "archivo": "java/JavaMalasPracticas.java",
+   "modulo": "malas_practicas",
+   "detectado": true,
+   "regla": "empty-catch",
+   "herramientas": "pmd",
+   "linea_semilla": [
+    45,
+    45
+   ],
+   "linea_reportada": 45,
+   "desc": "Bloque catch vacio"
+  }
+ ],
+ "extras_no_sembrados": [
+  {
+   "archivo": "python/py_errores.py",
+   "tipo_caso": "errores",
+   "modulo": "malas_practicas",
+   "canon": "unused-import",
+   "linea": 2,
+   "herramienta": "ruff, pylint",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "python/py_malas_practicas.py",
+   "tipo_caso": "malas_practicas",
+   "modulo": "malas_practicas",
+   "canon": "magic-number",
+   "linea": 11,
+   "herramienta": "ruff",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "python/py_malas_practicas.py",
+   "tipo_caso": "malas_practicas",
+   "modulo": "malas_practicas",
+   "canon": "resource-management",
+   "linea": 43,
+   "herramienta": "pylint",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "php/php_errores.php",
+   "tipo_caso": "errores",
+   "modulo": "malas_practicas",
+   "canon": "non-descriptive-name",
+   "linea": 22,
+   "herramienta": "custom",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaErrores.java",
+   "tipo_caso": "errores",
+   "modulo": "malas_practicas",
+   "canon": "missing-doc",
+   "linea": 5,
+   "herramienta": "checkstyle",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaErrores.java",
+   "tipo_caso": "errores",
+   "modulo": "malas_practicas",
+   "canon": "non-descriptive-name",
+   "linea": 6,
+   "herramienta": "pmd",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaErrores.java",
+   "tipo_caso": "errores",
+   "modulo": "malas_practicas",
+   "canon": "non-descriptive-name",
+   "linea": 10,
+   "herramienta": "pmd",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaErrores.java",
+   "tipo_caso": "errores",
+   "modulo": "malas_practicas",
+   "canon": "missing-doc",
+   "linea": 10,
+   "herramienta": "checkstyle",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaErrores.java",
+   "tipo_caso": "errores",
+   "modulo": "malas_practicas",
+   "canon": "magic-number",
+   "linea": 11,
+   "herramienta": "checkstyle",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaErrores.java",
+   "tipo_caso": "errores",
+   "modulo": "malas_practicas",
+   "canon": "missing-doc",
+   "linea": 17,
+   "herramienta": "checkstyle",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaErrorFlujo.java",
+   "tipo_caso": "errores",
+   "modulo": "malas_practicas",
+   "canon": "non-descriptive-name",
+   "linea": 3,
+   "herramienta": "pmd",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaErrorFlujo.java",
+   "tipo_caso": "errores",
+   "modulo": "malas_practicas",
+   "canon": "missing-doc",
+   "linea": 3,
+   "herramienta": "checkstyle",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaMalasPracticas.java",
+   "tipo_caso": "malas_practicas",
+   "modulo": "malas_practicas",
+   "canon": "empty-catch",
+   "linea": 4,
+   "herramienta": "spotbugs",
+   "gravedad": "medio"
+  },
+  {
+   "archivo": "java/JavaMalasPracticas.java",
+   "tipo_caso": "malas_practicas",
+   "modulo": "malas_practicas",
+   "canon": "mutable-static",
+   "linea": 4,
+   "herramienta": "spotbugs",
+   "gravedad": "medio"
+  },
+  {
+   "archivo": "java/JavaMalasPracticas.java",
+   "tipo_caso": "malas_practicas",
+   "modulo": "malas_practicas",
+   "canon": "naming-convention",
+   "linea": 6,
+   "herramienta": "pmd",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaMalasPracticas.java",
+   "tipo_caso": "malas_practicas",
+   "modulo": "malas_practicas",
+   "canon": "encapsulation",
+   "linea": 6,
+   "herramienta": "checkstyle",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaMalasPracticas.java",
+   "tipo_caso": "malas_practicas",
+   "modulo": "malas_practicas",
+   "canon": "missing-doc",
+   "linea": 8,
+   "herramienta": "checkstyle",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaMalasPracticas.java",
+   "tipo_caso": "malas_practicas",
+   "modulo": "malas_practicas",
+   "canon": "non-descriptive-name",
+   "linea": 9,
+   "herramienta": "pmd",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaMalasPracticas.java",
+   "tipo_caso": "malas_practicas",
+   "modulo": "malas_practicas",
+   "canon": "magic-number",
+   "linea": 13,
+   "herramienta": "checkstyle",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaMalasPracticas.java",
+   "tipo_caso": "malas_practicas",
+   "modulo": "malas_practicas",
+   "canon": "magic-number",
+   "linea": 14,
+   "herramienta": "checkstyle",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaMalasPracticas.java",
+   "tipo_caso": "malas_practicas",
+   "modulo": "malas_practicas",
+   "canon": "magic-number",
+   "linea": 15,
+   "herramienta": "checkstyle",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaMalasPracticas.java",
+   "tipo_caso": "malas_practicas",
+   "modulo": "malas_practicas",
+   "canon": "missing-doc",
+   "linea": 24,
+   "herramienta": "checkstyle",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaMalasPracticas.java",
+   "tipo_caso": "malas_practicas",
+   "modulo": "malas_practicas",
+   "canon": "missing-doc",
+   "linea": 33,
+   "herramienta": "checkstyle",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaMalasPracticas.java",
+   "tipo_caso": "malas_practicas",
+   "modulo": "malas_practicas",
+   "canon": "missing-doc",
+   "linea": 42,
+   "herramienta": "checkstyle",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaEstiloIA.java",
+   "tipo_caso": "estilo_ia",
+   "modulo": "malas_practicas",
+   "canon": "missing-doc",
+   "linea": 8,
+   "herramienta": "checkstyle",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaEstiloIA.java",
+   "tipo_caso": "estilo_ia",
+   "modulo": "malas_practicas",
+   "canon": "missing-doc",
+   "linea": 20,
+   "herramienta": "checkstyle",
+   "gravedad": "bajo"
+  },
+  {
+   "archivo": "java/JavaEstiloIA.java",
+   "tipo_caso": "estilo_ia",
+   "modulo": "malas_practicas",
+   "canon": "missing-doc",
+   "linea": 33,
+   "herramienta": "checkstyle",
+   "gravedad": "bajo"
+  }
+ ],
+ "por_archivo": {
+  "python/py_syntax.py": {
+   "tipo": "sintaxis",
+   "errores": 1,
+   "malas_practicas": 0,
+   "segundos": 2.4
+  },
+  "python/py_errores.py": {
+   "tipo": "errores",
+   "errores": 5,
+   "malas_practicas": 1,
+   "segundos": 0.4
+  },
+  "python/py_malas_practicas.py": {
+   "tipo": "malas_practicas",
+   "errores": 0,
+   "malas_practicas": 7,
+   "segundos": 0.4
+  },
+  "python/py_limpio.py": {
+   "tipo": "limpio",
+   "errores": 0,
+   "malas_practicas": 0,
+   "segundos": 0.6
+  },
+  "python/py_estilo_ia.py": {
+   "tipo": "estilo_ia",
+   "errores": 0,
+   "malas_practicas": 0,
+   "segundos": 0.5
+  },
+  "php/php_sintaxis.php": {
+   "tipo": "sintaxis",
+   "errores": 1,
+   "malas_practicas": 0,
+   "segundos": 0.0
+  },
+  "php/php_errores.php": {
+   "tipo": "errores",
+   "errores": 4,
+   "malas_practicas": 1,
+   "segundos": 2.2
+  },
+  "php/php_malas_practicas.php": {
+   "tipo": "malas_practicas",
+   "errores": 0,
+   "malas_practicas": 5,
+   "segundos": 2.1
+  },
+  "php/php_limpio.php": {
+   "tipo": "limpio",
+   "errores": 0,
+   "malas_practicas": 0,
+   "segundos": 2.0
+  },
+  "php/php_estilo_ia.php": {
+   "tipo": "estilo_ia",
+   "errores": 0,
+   "malas_practicas": 0,
+   "segundos": 2.3
+  },
+  "java/JavaSintaxis.java": {
+   "tipo": "sintaxis",
+   "errores": 1,
+   "malas_practicas": 0,
+   "segundos": 0.4
+  },
+  "java/JavaErrores.java": {
+   "tipo": "errores",
+   "errores": 3,
+   "malas_practicas": 6,
+   "segundos": 4.2
+  },
+  "java/JavaErrorFlujo.java": {
+   "tipo": "errores",
+   "errores": 1,
+   "malas_practicas": 2,
+   "segundos": 3.9
+  },
+  "java/JavaMalasPracticas.java": {
+   "tipo": "malas_practicas",
+   "errores": 0,
+   "malas_practicas": 17,
+   "segundos": 9.5
+  },
+  "java/JavaLimpio.java": {
+   "tipo": "limpio",
+   "errores": 0,
+   "malas_practicas": 0,
+   "segundos": 8.5
+  },
+  "java/JavaEstiloIA.java": {
+   "tipo": "estilo_ia",
+   "errores": 0,
+   "malas_practicas": 3,
+   "segundos": 8.9
+  }
+ },
+ "ia": [
+  {
+   "archivo": "python/py_syntax.py",
+   "tipo": "sintaxis",
+   "procedencia": "ia-claude",
+   "porcentaje": null,
+   "nivel": "insuficiente"
+  },
+  {
+   "archivo": "python/py_errores.py",
+   "tipo": "errores",
+   "procedencia": "ia-claude",
+   "porcentaje": 0,
+   "nivel": "bajo"
+  },
+  {
+   "archivo": "python/py_malas_practicas.py",
+   "tipo": "malas_practicas",
+   "procedencia": "ia-claude",
+   "porcentaje": 5,
+   "nivel": "bajo"
+  },
+  {
+   "archivo": "python/py_limpio.py",
+   "tipo": "limpio",
+   "procedencia": "ia-claude",
+   "porcentaje": 10,
+   "nivel": "bajo"
+  },
+  {
+   "archivo": "python/py_estilo_ia.py",
+   "tipo": "estilo_ia",
+   "procedencia": "ia-claude",
+   "porcentaje": 72,
+   "nivel": "alto"
+  },
+  {
+   "archivo": "php/php_sintaxis.php",
+   "tipo": "sintaxis",
+   "procedencia": "ia-claude",
+   "porcentaje": null,
+   "nivel": "insuficiente"
+  },
+  {
+   "archivo": "php/php_errores.php",
+   "tipo": "errores",
+   "procedencia": "ia-claude",
+   "porcentaje": 0,
+   "nivel": "bajo"
+  },
+  {
+   "archivo": "php/php_malas_practicas.php",
+   "tipo": "malas_practicas",
+   "procedencia": "ia-claude",
+   "porcentaje": 7,
+   "nivel": "bajo"
+  },
+  {
+   "archivo": "php/php_limpio.php",
+   "tipo": "limpio",
+   "procedencia": "ia-claude",
+   "porcentaje": 4,
+   "nivel": "bajo"
+  },
+  {
+   "archivo": "php/php_estilo_ia.php",
+   "tipo": "estilo_ia",
+   "procedencia": "ia-claude",
+   "porcentaje": 65,
+   "nivel": "alto"
+  },
+  {
+   "archivo": "java/JavaSintaxis.java",
+   "tipo": "sintaxis",
+   "procedencia": "ia-claude",
+   "porcentaje": null,
+   "nivel": "insuficiente"
+  },
+  {
+   "archivo": "java/JavaErrores.java",
+   "tipo": "errores",
+   "procedencia": "ia-claude",
+   "porcentaje": 4,
+   "nivel": "bajo"
+  },
+  {
+   "archivo": "java/JavaErrorFlujo.java",
+   "tipo": "errores",
+   "procedencia": "ia-claude",
+   "porcentaje": null,
+   "nivel": "insuficiente"
+  },
+  {
+   "archivo": "java/JavaMalasPracticas.java",
+   "tipo": "malas_practicas",
+   "procedencia": "ia-claude",
+   "porcentaje": 9,
+   "nivel": "bajo"
+  },
+  {
+   "archivo": "java/JavaLimpio.java",
+   "tipo": "limpio",
+   "procedencia": "ia-claude",
+   "porcentaje": 42,
+   "nivel": "medio"
+  },
+  {
+   "archivo": "java/JavaEstiloIA.java",
+   "tipo": "estilo_ia",
+   "procedencia": "ia-claude",
+   "porcentaje": 74,
+   "nivel": "alto"
+  }
+ ]
+}

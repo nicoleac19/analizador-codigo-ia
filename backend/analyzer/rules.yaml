@@ -1,0 +1,507 @@
+# Catalogo de reglas: decide QUE se muestra y en QUE modulo.
+# - 'canon' agrupa reglas equivalentes de distintas herramientas (para deduplicar).
+# - 'map' asocia "herramienta:regla" -> canon. Lo que no esta aqui se omite (y se cuenta como omitido).
+version: "0.1"
+canon:
+  # ---------------- MODULO 2: ERRORES ----------------
+  syntax:
+    module: errores
+    category: Errores de sintaxis
+    severity: critico
+    title: Error de sintaxis
+    consequence: El programa no puede compilarse ni ejecutarse.
+    recommendation: Corrige la construcción indicada (suele faltar un delimitador, un ';' o un ':'). La línea reportada puede ser la siguiente a la del problema.
+    fix: "total = 0\nfor p in precios:\n    total += p"
+  undefined-name:
+    module: errores
+    category: Nombres no definidos
+    severity: alto
+    title: Variable o nombre no definido
+    consequence: Provoca un error en ejecución (NameError, notice o aviso de variable indefinida).
+    recommendation: Declara e inicializa el nombre antes de usarlo, o corrige el error de escritura.
+    fix: "suma = sum(valores)\nreturn suma / len(valores)"
+  no-member:
+    module: errores
+    category: Funciones o miembros inexistentes
+    severity: alto
+    title: Atributo, método o función inexistente
+    consequence: Lanza AttributeError o un error fatal al ejecutar esa línea.
+    recommendation: Verifica el nombre en la documentación de la biblioteca y corrige la llamada.
+    fix: "os.getcwd()  # y no os.getcwdd()"
+  function-not-found:
+    module: errores
+    category: Funciones o miembros inexistentes
+    severity: critico
+    title: Llamada a función inexistente
+    consequence: Error fatal en ejecución (Call to undefined function).
+    recommendation: Define la función, importa el archivo que la contiene o corrige el nombre.
+    fix: "return strtoupper($texto);"
+  symbol-not-found:
+    module: errores
+    category: Funciones o miembros inexistentes
+    severity: alto
+    title: Símbolo no encontrado (método o variable inexistente)
+    consequence: El código no compila.
+    recommendation: Revisa el nombre y el tipo del objeto; consulta los métodos disponibles de la clase.
+    fix: "return texto.length();  // String no tiene size()"
+  type-error:
+    module: errores
+    category: Errores de tipos de datos
+    severity: alto
+    title: Incompatibilidad de tipos
+    consequence: El código no compila o falla al ejecutarse por conversión inválida.
+    recommendation: Usa un tipo compatible o convierte explícitamente. En condiciones usa comparación (==), no asignación (=).
+    fix: "int x = Integer.parseInt(\"5\");\nif (n == 5) { ... }"
+  invalid-operation:
+    module: errores
+    category: Errores de ejecución
+    severity: alto
+    title: Operación inválida (por ejemplo división entre cero)
+    consequence: Provoca excepción (DivisionByZeroError) en ejecución.
+    recommendation: Evita operar con constantes inválidas y valida el divisor antes de dividir.
+    fix: "if ($b === 0) { throw new InvalidArgumentException('b no puede ser 0'); }\nreturn intdiv($a, $b);"
+  missing-return:
+    module: errores
+    category: Errores lógicos
+    severity: alto
+    title: Camino de ejecución sin retorno
+    consequence: El método no compila porque algún camino no devuelve valor.
+    recommendation: Devuelve un valor en todos los caminos o lanza una excepción.
+    fix: "if (n > 0) { return n; }\nreturn 0;"
+  unused-variable:
+    module: errores
+    category: Variables no utilizadas
+    severity: bajo
+    title: Variable asignada y no utilizada
+    consequence: Indica un posible error lógico o código incompleto.
+    recommendation: Elimina la variable o úsala; si es un error de escritura, corrígelo.
+    fix: "# elimina la asignación 'temporal = 42' si no se necesita"
+  dangerous-eval:
+    module: errores
+    category: Seguridad
+    severity: alto
+    title: Ejecución dinámica de código (eval/exec)
+    consequence: Si la entrada es controlable por un usuario permite ejecutar código arbitrario.
+    recommendation: Evita eval/exec; usa ast.literal_eval u operaciones explícitas.
+    fix: "import ast\nreturn ast.literal_eval(expresion)"
+  sql-injection:
+    module: errores
+    category: Seguridad
+    severity: alto
+    title: Consulta SQL construida con datos externos (inyección SQL)
+    consequence: Un atacante puede leer, modificar o borrar datos de la base.
+    recommendation: Usa consultas parametrizadas (sentencias preparadas).
+    fix: "cursor.execute('SELECT * FROM usuarios WHERE nombre = ?', (nombre,))"
+  insecure-deserialization:
+    module: errores
+    category: Seguridad
+    severity: medio
+    title: Deserialización insegura (pickle)
+    consequence: Cargar datos no confiables con pickle puede ejecutar código arbitrario.
+    recommendation: Usa formatos de datos seguros como JSON para datos que no controlas.
+    fix: "import json\ndatos = json.load(archivo)"
+  shell-injection:
+    module: errores
+    category: Seguridad
+    severity: alto
+    title: Ejecución de comandos del sistema con shell
+    consequence: Permite inyección de comandos si hay datos externos en la orden.
+    recommendation: Pasa los argumentos como lista y evita shell=True.
+    fix: "subprocess.run(['ls', ruta], check=True)"
+  weak-hash:
+    module: errores
+    category: Seguridad
+    severity: medio
+    title: Algoritmo de hash débil (MD5/SHA1)
+    consequence: Los hashes pueden ser vulnerados con ataques de colisión o fuerza bruta.
+    recommendation: Usa SHA-256 o un algoritmo para contraseñas (bcrypt, argon2).
+    fix: "hashlib.sha256(datos).hexdigest()"
+  mutable-default:
+    module: errores
+    category: Errores lógicos
+    severity: medio
+    title: Argumento por defecto mutable
+    consequence: El valor se comparte entre llamadas y produce resultados inesperados.
+    recommendation: Usa None como valor por defecto y crea la estructura dentro de la función.
+    fix: "def f(lista=None):\n    lista = [] if lista is None else lista"
+  argument-count:
+    module: errores
+    category: Errores de ejecución
+    severity: alto
+    title: Número incorrecto de argumentos
+    consequence: Lanza TypeError o ArgumentCountError al ejecutar.
+    recommendation: Ajusta la llamada a la firma de la función.
+    fix: "resultado = funcion(a, b)  # según la firma declarada"
+  null-dereference:
+    module: errores
+    category: Errores de ejecución
+    severity: alto
+    title: Posible desreferencia de valor nulo
+    consequence: Lanza NullPointerException en tiempo de ejecución.
+    recommendation: Comprueba que el valor no sea null antes de usarlo.
+    fix: "if (s != null) { System.out.println(s.length()); }"
+  infinite-loop:
+    module: errores
+    category: Errores lógicos
+    severity: alto
+    title: Posible bucle infinito
+    consequence: El programa puede quedar bloqueado consumiendo CPU.
+    recommendation: Asegura una condición de salida alcanzable.
+    fix: "while (continuar) { ... continuar = condicion(); }"
+  resource-leak:
+    module: errores
+    category: Errores de ejecución
+    severity: medio
+    title: Recurso que no se cierra
+    consequence: Fuga de recursos (archivos, conexiones) y posible agotamiento del sistema.
+    recommendation: Usa try-with-resources (Java) o 'with' (Python).
+    fix: "try (Scanner in = new Scanner(System.in)) { ... }"
+  string-compare:
+    module: errores
+    category: Errores lógicos
+    severity: alto
+    title: Comparación de cadenas con ==
+    consequence: Compara referencias, no contenido; produce resultados incorrectos.
+    recommendation: Usa equals() para comparar cadenas.
+    fix: "if (a.equals(b)) { ... }"
+  return-ignored:
+    module: errores
+    category: Errores lógicos
+    severity: medio
+    title: Valor de retorno ignorado
+    consequence: El resultado de la operación se pierde, lo que suele ser un error.
+    recommendation: Usa el valor devuelto o asígnalo a una variable.
+    fix: "String limpio = texto.trim();"
+  compile-error:
+    module: errores
+    category: Errores de sintaxis
+    severity: alto
+    title: Error de compilación
+    consequence: El código no compila.
+    recommendation: Corrige el problema indicado por el compilador.
+    fix: "// revisa el mensaje del compilador"
+  # ---------------- MODULO 3: MALAS PRACTICAS ----------------
+  hardcoded-credential:
+    module: malas_practicas
+    category: Seguridad y datos sensibles
+    severity: alto
+    title: Credencial escrita directamente en el código
+    consequence: Cualquiera con acceso al código o al repositorio obtiene la clave.
+    recommendation: Lee secretos desde variables de entorno o un gestor de secretos; no los subas al repositorio.
+    fix: "import os\nDB_PASSWORD = os.environ['DB_PASSWORD']"
+  non-descriptive-name:
+    module: malas_practicas
+    category: Nomenclatura y legibilidad
+    severity: bajo
+    title: Nombres poco descriptivos
+    consequence: Dificulta entender y mantener el código (Clean Code).
+    recommendation: Usa nombres que expresen la intención (calcular_impuesto, saldo_cliente).
+    fix: "def calcular_impuestos(cuentas, tipo_cuenta): ..."
+  naming-convention:
+    module: malas_practicas
+    category: Nomenclatura y legibilidad
+    severity: bajo
+    title: Incumplimiento de convenciones de nomenclatura
+    consequence: Reduce la consistencia y la legibilidad del código.
+    recommendation: Sigue la convención del lenguaje (snake_case en Python, camelCase en Java/PHP, PascalCase para clases).
+    fix: "def ejecutar_script(nombre_modulo): ..."
+  deep-nesting:
+    module: malas_practicas
+    category: Complejidad y estructura
+    severity: medio
+    title: Anidamiento condicional profundo
+    consequence: Aumenta la complejidad ciclomática y dificulta pruebas y lectura (KISS).
+    recommendation: Usa cláusulas de guarda (retorno temprano), combina condiciones o extrae funciones.
+    fix: "if not (x['activo'] and x['saldo'] > 1000):\n    continue\nresultado.append(x['saldo'] * IGV)"
+  duplicate-code:
+    module: malas_practicas
+    category: Duplicación (DRY)
+    severity: medio
+    title: Código duplicado
+    consequence: Los cambios deben hacerse en varios sitios y se introducen inconsistencias (viola DRY).
+    recommendation: Extrae la lógica común a una función parametrizada.
+    fix: "def reporte(items, etiqueta):\n    total = sum(i['monto'] for i in items)\n    print(f'Total {etiqueta}:', total)\n    return total"
+  long-function:
+    module: malas_practicas
+    category: Complejidad y estructura
+    severity: medio
+    title: Función demasiado extensa
+    consequence: Mezcla responsabilidades y es difícil de probar (viola SRP).
+    recommendation: Divide la función en funciones pequeñas con una sola responsabilidad.
+    fix: "# extrae bloques en funciones con nombre claro"
+  cyclomatic-complexity:
+    module: malas_practicas
+    category: Complejidad y estructura
+    severity: medio
+    title: Complejidad ciclomática alta
+    consequence: Más rutas de ejecución que probar; mayor riesgo de defectos.
+    recommendation: Simplifica condiciones, extrae funciones y usa polimorfismo o tablas de decisión.
+    fix: "# reemplaza cadenas de if por un diccionario de estrategias"
+  bare-except:
+    module: malas_practicas
+    category: Manejo de excepciones
+    severity: medio
+    title: except genérico que oculta errores
+    consequence: Silencia fallos reales y dificulta depurar.
+    recommendation: Captura excepciones específicas y registra o propaga el error.
+    fix: "try:\n    ...\nexcept (OSError, json.JSONDecodeError) as exc:\n    logging.error('No se pudo cargar: %s', exc)\n    raise"
+  broad-except:
+    module: malas_practicas
+    category: Manejo de excepciones
+    severity: bajo
+    title: Captura de excepción demasiado amplia
+    consequence: Puede ocultar errores de programación no previstos.
+    recommendation: Captura las excepciones concretas que puedes manejar.
+    fix: "except ValueError as exc: ..."
+  empty-catch:
+    module: malas_practicas
+    category: Manejo de excepciones
+    severity: medio
+    title: Bloque catch vacío (excepción ignorada)
+    consequence: El error se pierde sin rastro y el programa continúa en estado incierto.
+    recommendation: Registra o relanza la excepción, o maneja el caso explícitamente.
+    fix: "} catch (NumberFormatException e) {\n    logger.warning(\"Valor inválido: \" + ruta);\n}"
+  redundant-bool-compare:
+    module: malas_practicas
+    category: Estructuras de control
+    severity: bajo
+    title: Comparación booleana redundante
+    consequence: Ruido innecesario; puede ocultar errores de tipo.
+    recommendation: Usa la condición directamente (if ($b)).
+    fix: "if ($b) { ... }"
+  magic-number:
+    module: malas_practicas
+    category: Nomenclatura y legibilidad
+    severity: bajo
+    title: Número mágico
+    consequence: El significado del valor no es evidente y es difícil de cambiar.
+    recommendation: Define una constante con nombre (IGV = 0.18).
+    fix: "IGV = 0.18\nimpuesto = monto * IGV"
+  too-many-params:
+    module: malas_practicas
+    category: Complejidad y estructura
+    severity: bajo
+    title: Demasiados parámetros
+    consequence: Firma difícil de usar y señal de falta de cohesión.
+    recommendation: Agrupa parámetros relacionados en un objeto.
+    fix: "def crear(cliente: Cliente): ..."
+  unused-import:
+    module: malas_practicas
+    category: Código muerto
+    severity: bajo
+    title: Importación no utilizada
+    consequence: Código innecesario que confunde y aumenta dependencias.
+    recommendation: Elimina la importación.
+    fix: "# elimina la línea de import no usada"
+  dead-code:
+    module: malas_practicas
+    category: Código muerto
+    severity: bajo
+    title: Código muerto o innecesario
+    consequence: Aumenta el ruido y el costo de mantenimiento.
+    recommendation: Elimina campos, parámetros o bloques que no se usan o están comentados.
+    fix: "// elimina el campo o parámetro no utilizado"
+  loose-coupling:
+    module: malas_practicas
+    category: Diseño (SOLID)
+    severity: bajo
+    title: Dependencia de implementación concreta
+    consequence: Reduce flexibilidad al acoplar el código a una clase concreta (viola DIP).
+    recommendation: Declara el tipo con la interfaz (List) y no con la clase (ArrayList).
+    fix: "List<Student> students = new ArrayList<>();"
+  mutable-static:
+    module: malas_practicas
+    category: Diseño (SOLID)
+    severity: medio
+    title: Campo estático modificable
+    consequence: Estado global compartido que cualquier clase puede alterar.
+    recommendation: Declara la constante como private static final.
+    fix: "private static final String NOMBRE = \"x\";"
+  encapsulation:
+    module: malas_practicas
+    category: Diseño (SOLID)
+    severity: bajo
+    title: Campos sin encapsulamiento
+    consequence: Cualquier clase puede modificar el estado interno.
+    recommendation: Declara los campos private y expón métodos de acceso.
+    fix: "private String name;"
+  resource-management:
+    module: malas_practicas
+    category: Manejo de recursos
+    severity: bajo
+    title: Recurso abierto sin cierre garantizado
+    consequence: Si ocurre una excepción el recurso puede quedar abierto.
+    recommendation: Cierra el recurso siempre (with en Python, try-with-resources en Java).
+    fix: "with open(ruta) as f:\n    datos = json.load(f)"
+  global-state:
+    module: malas_practicas
+    category: Diseño (SOLID)
+    severity: bajo
+    title: Uso de estado global
+    consequence: Acopla funciones y dificulta las pruebas.
+    recommendation: Pasa los datos por parámetros o encapsúlalos en una clase.
+    fix: "def f(estado): ..."
+  collapsible-if:
+    module: malas_practicas
+    category: Estructuras de control
+    severity: bajo
+    title: Condicionales anidados combinables
+    consequence: Complejidad innecesaria.
+    recommendation: Combina condiciones con and/&&.
+    fix: "if a and b: ..."
+  silenced-errors:
+    module: malas_practicas
+    category: Manejo de excepciones
+    severity: medio
+    title: Errores silenciados con @
+    consequence: Oculta fallos que deberían tratarse.
+    recommendation: Maneja el error explícitamente.
+    fix: "$r = file_get_contents($f); if ($r === false) { ... }"
+  debug-output:
+    module: malas_practicas
+    category: Código muerto
+    severity: bajo
+    title: Salida de depuración en el código
+    consequence: Puede filtrar información y ensucia la salida.
+    recommendation: Usa un sistema de logging.
+    fix: "logger.debug('valor=%s', valor)"
+  missing-doc:
+    module: malas_practicas
+    category: Documentación
+    severity: bajo
+    title: Falta documentación del método
+    consequence: Dificulta el uso y mantenimiento.
+    recommendation: Agrega Javadoc/docstring con propósito, parámetros y retorno.
+    fix: "/** Suma los montos recibidos. */"
+  # ---------------- CONTEXTO ----------------
+  missing-dependency:
+    module: contexto
+    category: Contexto no disponible
+    severity: bajo
+    title: Dependencia no disponible en el análisis
+    consequence: No es un defecto del código; falta un archivo o biblioteca que el análisis no puede ver.
+    recommendation: Sube también los archivos relacionados (varios archivos a la vez) o instala la dependencia.
+    fix: ""
+map:
+  # ---- Python ----
+  "ast:SYNTAX": syntax
+  "pylint:E0602": undefined-name
+  "pylint:E0601": undefined-name
+  "ruff:F821": undefined-name
+  "pylint:E1101": no-member
+  "pylint:E1120": argument-count
+  "pylint:E1121": argument-count
+  "pylint:E0401": missing-dependency
+  "pylint:W0612": unused-variable
+  "ruff:F841": unused-variable
+  "pylint:W0611": unused-import
+  "ruff:F401": unused-import
+  "ruff:B006": mutable-default
+  "pylint:W0102": mutable-default
+  "bandit:B307": dangerous-eval
+  "bandit:B102": dangerous-eval
+  "bandit:B608": sql-injection
+  "bandit:B301": insecure-deserialization
+  "bandit:B602": shell-injection
+  "bandit:B605": shell-injection
+  "bandit:B324": weak-hash
+  "bandit:B303": weak-hash
+  "bandit:B105": hardcoded-credential
+  "bandit:B106": hardcoded-credential
+  "bandit:B107": hardcoded-credential
+  "pylint:W0702": bare-except
+  "ruff:E722": bare-except
+  "pylint:W0718": broad-except
+  "ruff:BLE001": broad-except
+  "pylint:C0103": naming-convention
+  "ruff:N802": naming-convention
+  "ruff:N803": naming-convention
+  "ruff:N806": naming-convention
+  "ruff:C901": cyclomatic-complexity
+  "pylint:R0912": cyclomatic-complexity
+  "pylint:R0913": too-many-params
+  "ruff:PLR0913": too-many-params
+  "pylint:R0915": long-function
+  "ruff:PLR0915": long-function
+  "ruff:PLR2004": magic-number
+  "ruff:E712": redundant-bool-compare
+  "pylint:R1732": resource-management
+  "pylint:W0603": global-state
+  # ---- PHP ----
+  "php-l:SYNTAX": syntax
+  "phpstan:variable.undefined": undefined-name
+  "phpstan:function.notFound": function-not-found
+  "phpstan:method.notFound": no-member
+  "phpstan:staticMethod.notFound": no-member
+  "phpstan:property.notFound": no-member
+  "phpstan:class.notFound": missing-dependency
+  "phpstan:binaryOp.invalid": invalid-operation
+  "phpstan:argument.type": type-error
+  "phpstan:return.type": type-error
+  "phpstan:arguments.count": argument-count
+  "phpstan:constant.notFound": symbol-not-found
+  "phpcs:Generic.Metrics.CyclomaticComplexity.TooHigh": cyclomatic-complexity
+  "phpcs:Generic.Metrics.CyclomaticComplexity.MaxExceeded": cyclomatic-complexity
+  "phpcs:Squiz.PHP.CommentedOutCode.Found": dead-code
+  "phpcs:Generic.CodeAnalysis.UnusedFunctionParameter.Found": dead-code
+  "phpcs:PSR1.Methods.CamelCapsMethodName.NotCamelCaps": naming-convention
+  "phpcs:Squiz.PHP.Eval.Discouraged": dangerous-eval
+  "phpcs:Generic.PHP.NoSilencedErrors.Discouraged": silenced-errors
+  # ---- Java ----
+  "javac:syntax": syntax
+  "javac:type-error": type-error
+  "javac:symbol-not-found": symbol-not-found
+  "javac:missing-return": missing-return
+  "javac:class-missing": missing-dependency
+  "javac:other": compile-error
+  "pmd:EmptyCatchBlock": empty-catch
+  "pmd:UnusedPrivateField": dead-code
+  "pmd:UnusedFormalParameter": dead-code
+  "pmd:UnusedLocalVariable": unused-variable
+  "pmd:UnnecessaryImport": unused-import
+  "pmd:LooseCoupling": loose-coupling
+  "pmd:CloseResource": resource-management
+  "pmd:ShortVariable": non-descriptive-name
+  "pmd:ShortMethodName": non-descriptive-name
+  "pmd:ShortClassName": non-descriptive-name
+  "pmd:ClassNamingConventions": naming-convention
+  "pmd:MethodNamingConventions": naming-convention
+  "pmd:LocalVariableNamingConventions": naming-convention
+  "pmd:FormalParameterNamingConventions": naming-convention
+  "pmd:FieldNamingConventions": naming-convention
+  "pmd:CyclomaticComplexity": cyclomatic-complexity
+  "pmd:NPathComplexity": cyclomatic-complexity
+  "checkstyle:MagicNumber": magic-number
+  "checkstyle:UnusedImports": unused-import
+  "checkstyle:MissingJavadocMethod": missing-doc
+  "checkstyle:MethodName": naming-convention
+  "checkstyle:LocalVariableName": naming-convention
+  "checkstyle:MemberName": naming-convention
+  "checkstyle:ParameterName": naming-convention
+  "checkstyle:ConstantName": naming-convention
+  "checkstyle:TypeName": naming-convention
+  "checkstyle:VisibilityModifier": encapsulation
+  "spotbugs:NP_NULL_ON_SOME_PATH": null-dereference
+  "spotbugs:NP_NULL_ON_SOME_PATH_EXCEPTION": null-dereference
+  "spotbugs:NP_ALWAYS_NULL": null-dereference
+  "spotbugs:NP_LOAD_OF_KNOWN_NULL_VALUE": null-dereference
+  "spotbugs:IL_INFINITE_LOOP": infinite-loop
+  "spotbugs:IL_INFINITE_RECURSIVE_LOOP": infinite-loop
+  "spotbugs:DE_MIGHT_IGNORE": empty-catch
+  "spotbugs:UUF_UNUSED_FIELD": dead-code
+  "spotbugs:URF_UNREAD_FIELD": dead-code
+  "spotbugs:DLS_DEAD_LOCAL_STORE": dead-code
+  "spotbugs:MS_SHOULD_BE_FINAL": mutable-static
+  "spotbugs:MS_MUTABLE_ARRAY": mutable-static
+  "spotbugs:ES_COMPARING_STRINGS_WITH_EQ": string-compare
+  "spotbugs:RV_RETURN_VALUE_IGNORED": return-ignored
+  "spotbugs:RV_RETURN_VALUE_IGNORED_BAD_PRACTICE": return-ignored
+  "spotbugs:OS_OPEN_STREAM": resource-leak
+  # ---- Reglas propias ----
+  "custom:CRED": hardcoded-credential
+  "custom:NAME": non-descriptive-name
+  "custom:NEST": deep-nesting
+  "custom:DUP": duplicate-code
+  "custom:FUNCLEN": long-function
+  "custom:BOOLCMP": redundant-bool-compare
+  "custom:SQLI": sql-injection

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analizador de calidad de código: PHP, Java y Python</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2a4a;--blue:#1f6feb;--green:#1e9e6a;--bg:#f3f5f8;--line:#d5dce6;--ink:#17212e;--mute:#5b6878;
+--crit:#b42318;--alto:#d9480f;--medio:#b7791f;--bajo:#2f7d9a}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--blue)}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;align-items:center;padding:.7rem 1.2rem}
+header b{font-weight:600;margin-right:auto}
+header a{color:#cfe0f5;text-decoration:none;font-size:.95rem}
+header a:hover,header a:focus-visible{color:#fff;text-decoration:underline}
+#estado{font-size:.82rem;padding:.15rem .6rem;border-radius:99px;background:#27466b;color:#fff}
+#estado.ok{background:var(--green)}
+main{max-width:1040px;margin:0 auto;padding:0 1.2rem 3rem}
+section{padding:2.6rem 0 .5rem;scroll-margin-top:3.2rem}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;color:var(--navy);margin:0 0 .8rem;max-width:22ch}
+h2{font-size:1.5rem;color:var(--navy);margin:0 0 .8rem}
+h3{font-size:1.05rem;margin:1.2rem 0 .4rem;color:var(--navy)}
+.lead{font-size:1.1rem;max-width:62ch;color:#2b3a4d}
+.mods{display:grid;gap:.8rem;margin:1.4rem 0;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.mods div{background:#fff;padding:.9rem 1rem;border-left:4px solid var(--blue)}
+.mods div:nth-child(2){border-color:var(--alto)}.mods div:nth-child(3){border-color:var(--green)}
+.mods b{display:block;color:var(--navy)}
+.btn{font:inherit;font-weight:500;background:var(--blue);color:#fff;border:0;padding:.65rem 1.3rem;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:#1858bd}.btn:disabled{background:#93a4bb;cursor:not-allowed}
+.btn.sec{background:#fff;color:var(--navy);border:1px solid var(--line)}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.panel{background:#fff;border:1px solid var(--line);padding:1.1rem;border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:.8rem}
+select,input[type=file]{font:inherit;padding:.4rem;border:1px solid var(--line);border-radius:6px;background:#fff}
+textarea{width:100%;min-height:260px;font:14px/1.5 "IBM Plex Mono",monospace;padding:.7rem;border:1px solid var(--line);border-radius:6px;resize:vertical;tab-size:4}
+.msg{padding:.7rem 1rem;border-radius:6px;margin:.8rem 0}
+.msg.err{background:#fde8e6;border:1px solid #f3b5ae;color:#7a1a10}
+.msg.warn{background:#fff6e0;border:1px solid #efd08a;color:#5f4300}
+.msg.info{background:#e6f0fd;border:1px solid #b3cdf5;color:#143e78}
+.bar{height:8px;background:#e3e9f1;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue)}
+.bar.run i{width:35%;animation:mv 1.1s ease-in-out infinite alternate}
+@keyframes mv{to{margin-left:65%}}
+@media (prefers-reduced-motion:reduce){.bar.run i{animation:none;width:100%}}
+.sum{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:1rem 0}
+.sum div{background:#fff;border:1px solid var(--line);padding:.8rem 1rem;border-radius:8px}
+.sum strong{font-size:1.9rem;color:var(--navy);display:block;line-height:1.1}
+.sev{display:inline-block;padding:0 .5rem;border-radius:4px;font-size:.78rem;color:#fff;font-weight:500}
+.critico{background:var(--crit)}.alto{background:var(--alto)}.medio{background:var(--medio)}.bajo{background:var(--bajo)}
+.dist{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#e3e9f1;margin:.4rem 0 1rem}
+.dist span{display:block;height:100%}
+details{background:#fff;border:1px solid var(--line);border-radius:6px;margin:.4rem 0}
+summary{cursor:pointer;padding:.55rem .8rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+details>div{padding:.2rem .9rem .9rem}
+pre{background:#0f1c2e;color:#e6edf6;padding:.7rem;border-radius:6px;overflow:auto;font:13px/1.45 "IBM Plex Mono",monospace;margin:.4rem 0}
+.fix{border-left:3px solid var(--green)}
+.meta{color:var(--mute);font-size:.88rem}
+.ia{display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center}
+.ia strong{font-size:2.4rem;color:var(--navy)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}td,th{padding:.4rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.edit{border-bottom:1px dashed var(--mute);padding:0 .2rem}
+footer{max-width:1040px;margin:0 auto;padding:1rem 1.2rem 2rem;color:var(--mute);font-size:.85rem}
+@media print{header,#entrada,.noprint,footer{display:none!important}body{background:#fff}details{break-inside:avoid}details>div{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <b>Analizador de calidad de código</b>
+  <a href="#inicio">Inicio</a><a href="investigacion.html">Investigación</a><a href="#analizador">Analizador</a>
+  <a href="#fundamentos">Fundamentos teóricos</a><a href="#tutorial">Tutorial y demostración</a><a href="#integrantes">Integrantes y docente</a>
+  <span id="estado" role="status">Conectando…</span>
+</header>
+<main>
+<section id="inicio">
+  <h1>Detecta errores, malas prácticas e indicios de IA en tu código</h1>
+  <p class="lead">Plataforma de laboratorio para Ingeniería de Software. Analiza programas en PHP, Java y Python con herramientas de análisis estático reales y reglas propias, sin ejecutar nunca el código que envías. Esta página reúne el artículo de investigación y la herramienta que lo sustenta.</p>
+  <div class="mods">
+    <div><b>Indicios de IA</b>Estimación a partir de rasgos observables. No prueba autoría.</div>
+    <div><b>Errores</b>Sintaxis, nombres no definidos, tipos y vulnerabilidades detectables de forma estática.</div>
+    <div><b>Malas prácticas</b>Duplicación, complejidad, nomenclatura, credenciales en el código y manejo de excepciones.</div>
+  </div>
+  <a class="btn" href="#analizador">Probar el analizador</a> <a class="btn sec" href="investigacion.html">Leer la investigación</a>
+</section>
+
+<section id="investigacion"><h2>Investigación</h2>
+  <p class="lead">El artículo académico completo explica y sustenta la herramienta: problema, marco teórico, antecedentes, metodología, experimentos con cifras reales, discusión, conclusiones y referencias.</p><a class="btn" href="investigacion.html">Leer el artículo</a></section>
+
+<section id="analizador"><h2>Analizador de código</h2>
+  <div class="panel" id="entrada">
+    <div class="row">
+      <label>Lenguaje <select id="lang"><option value="python">Python</option><option value="php">PHP</option><option value="java">Java</option></select></label>
+      <label>Archivos <input type="file" id="files" multiple accept=".py,.php,.java"></label>
+    </div>
+    <label for="code" class="meta">O pega el código aquí (si subes archivos, se usan los archivos)</label>
+    <textarea id="code" spellcheck="false" placeholder="def promedio(valores):&#10;    return sum(valores) / len(valores)"></textarea>
+    <div class="row" style="margin-top:.8rem"><button class="btn" id="run" disabled>Analizar código</button><span class="meta" id="prog"></span></div>
+    <div class="bar" id="bar" hidden><i></i></div>
+  </div>
+  <div id="out" aria-live="polite"></div>
+</section>
+
+<section id="fundamentos"><h2>Fundamentos teóricos</h2><div class="msg info">Conceptos y herramientas utilizadas: próximamente en esta sección.</div></section>
+<section id="tutorial"><h2>Tutorial y demostración</h2><div class="msg info">Guía de uso y ejemplos en PHP, Java y Python: próximamente en esta sección.</div></section>
+<section id="integrantes"><h2>Integrantes y docente</h2>
+  <div class="panel"><p>Universidad: <span class="edit" contenteditable>[completar]</span> · Facultad: <span class="edit" contenteditable>[completar]</span></p>
+  <p>Asignatura: <span class="edit" contenteditable>[completar]</span> · Docente: <span class="edit" contenteditable>[completar]</span></p>
+  <p>Integrantes: <span class="edit" contenteditable>[completar]</span></p></div></section>
+</main>
+<footer id="vers"></footer>
+
+<script src="config.js"></script>
+<script>
+const API_BASE = (window.API_BASE || "http://localhost:8000").replace(/\/$/, "");
+const EXT = {python: ".py", php: ".php", java: ".java"};
+const SEV = ["critico", "alto", "medio", "bajo"];
+const COL = {critico: "#b42318", alto: "#d9480f", medio: "#b7791f", bajo: "#2f7d9a"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+
+let listo = false;
+async function ping() {
+  try {
+    const r = await fetch(API_BASE + "/api/ping", {cache: "no-store"});
+    if (r.ok) { listo = true; $("estado").textContent = "Servidor listo"; $("estado").className = "ok"; $("run").disabled = false; return; }
+  } catch (e) {}
+  $("estado").textContent = "Iniciando servidor… (puede tardar hasta un minuto)";
+  setTimeout(ping, 3000);
+}
+ping();
+
+function dist(by) {
+  const t = SEV.reduce((a, k) => a + (by[k] || 0), 0) || 1;
+  return '<div class="dist" role="img" aria-label="Distribución por gravedad">' +
+    SEV.map(k => `<span style="width:${100 * (by[k] || 0) / t}%;background:${COL[k]}" title="${k}: ${by[k] || 0}"></span>`).join("") + "</div>" +
+    '<p class="meta">' + SEV.map(k => `<span class="sev ${k}">${k}</span> ${by[k] || 0}`).join(" &nbsp; ") + "</p>";
+}
+function hallazgo(h) {
+  return `<details><summary><span class="sev ${h.severity}">${h.severity}</span><b>${esc(h.title)}</b>
+    <span class="meta">${esc(h.file)}, línea ${h.line} · ${esc(h.tool)}</span></summary><div>
+    <pre>${esc(h.snippet)}</pre>
+    <p><b>Descripción:</b> ${esc(h.description)}</p><p><b>Posible consecuencia:</b> ${esc(h.consequence)}</p>
+    <p><b>Recomendación:</b> ${esc(h.recommendation)}</p>${h.fix_example ? `<p><b>Ejemplo corregido:</b></p><pre class="fix">${esc(h.fix_example)}</pre>` : ""}</div></details>`;
+}
+function modulo(m, titulo, agrupar) {
+  if (!m) return "";
+  let h = `<h3>${titulo}: ${m.total} ${m.total === 1 ? "hallazgo" : "hallazgos"}</h3>` + dist(m.por_severidad);
+  if (!m.total) return h + '<div class="msg info">No se encontraron hallazgos de este tipo con las reglas del catálogo.</div>';
+  if (!agrupar) return h + m.hallazgos.map(hallazgo).join("");
+  const g = {};
+  m.hallazgos.forEach(x => (g[x.category] = g[x.category] || []).push(x));
+  return h + Object.entries(g).sort((a, b) => b[1].length - a[1].length).map(([c, l]) =>
+    `<h3 style="font-size:.98rem">${esc(c)} <span class="meta">(${l.length})</span></h3>` + l.map(hallazgo).join("")).join("");
+}
+function iaHtml(ia) {
+  if (!ia) return "";
+  const f = ia.archivos[0] || {};
+  let h = '<h3>Indicios de asistencia de IA</h3>';
+  if (ia.porcentaje === null) return h + `<div class="msg info">${esc(ia.explicacion)}</div>`;
+  h += `<div class="ia"><strong>${ia.porcentaje}%</strong><div><b>Indicios ${esc(ia.nivel)}</b><div class="bar" style="width:240px"><i style="width:${ia.porcentaje}%"></i></div>
+    <span class="meta">${esc(ia.explicacion)}</span></div></div>`;
+  ia.archivos.forEach(a => {
+    if (!a.rasgos || !a.rasgos.length) return;
+    h += `<h3 style="font-size:.98rem">${esc(a.archivo)}</h3><table><tr><th>Rasgo</th><th>Observado</th><th>Aporte</th></tr>` +
+      a.rasgos.map(r => `<tr><td>${esc(r.nombre)}<br><span class="meta">${esc(r.explicacion)}</span>` +
+        (r.evidencia.length ? "<br>" + r.evidencia.map(e => `<span class="meta">línea ${e.linea}: ${esc(e.fragmento)}</span>`).join("<br>") : "") +
+        `</td><td>${esc(r.valor)}</td><td>${r.aporte}</td></tr>`).join("") + "</table>";
+  });
+  return h + `<div class="msg warn"><b>Limitaciones.</b> ${esc(ia.limitaciones)}</div>`;
+}
+function render(j) {
+  const r = j.resumen, ia = r.indicios_ia;
+  let h = '<h3>Resumen</h3><div class="sum">' +
+    `<div><strong>${ia && ia.porcentaje !== null ? ia.porcentaje + "%" : "—"}</strong>indicios de IA ${ia ? "(" + esc(ia.nivel) + ")" : ""}</div>` +
+    `<div><strong>${r.errores}</strong>errores</div><div><strong>${r.malas_practicas}</strong>malas prácticas</div></div>` +
+    `<p class="meta">Lenguaje: ${esc(j.lenguaje)} · Archivos: ${j.archivos.map(esc).join(", ")} · Herramientas: ${j.herramientas_ejecutadas.map(esc).join(", ")} · ${j.duracion_s} s</p>`;
+  j.advertencias.forEach(a => h += `<div class="msg warn">${esc(a)}</div>`);
+  if (j.contexto_no_disponible.length) h += `<div class="msg info"><b>Contexto no disponible (${j.contexto_no_disponible.length}).</b> Falta código del que depende el archivo (por ejemplo otra clase). No se cuenta como error del programa. Sube también los archivos relacionados.<br>` +
+    j.contexto_no_disponible.map(c => `<span class="meta">${esc(c.file)}, línea ${c.line}: ${esc(c.description)}</span>`).join("<br>") + "</div>";
+  h += iaHtml(j.modulo1_ia) + modulo(j.modulo2_errores, "Errores", false) + modulo(j.modulo3_malas_practicas, "Malas prácticas", true);
+  h += '<p class="noprint"><button class="btn sec" onclick="window.print()">Exportar a PDF</button></p>';
+  $("out").innerHTML = h;
+  $("vers").textContent = "Versiones: " + Object.entries(j.versiones).map(([k, v]) => `${k} ${v}`).join(" · ");
+}
+function fallo(t) { $("out").innerHTML = `<div class="msg err">${esc(t)}</div>`; }
+
+$("run").onclick = async () => {
+  const lang = $("lang").value, files = [...$("files").files], code = $("code").value;
+  if (!files.length && !code.trim()) return fallo("Pega código o selecciona al menos un archivo.");
+  const mal = files.find(f => !f.name.toLowerCase().endsWith(EXT[lang]));
+  if (mal) return fallo(`«${mal.name}» no coincide con ${lang}: se esperaba ${EXT[lang]}.`);
+  const fd = new FormData();
+  fd.append("language", lang);
+  if (files.length) files.forEach(f => fd.append("files", f)); else fd.append("code", code);
+  $("run").disabled = true; $("bar").hidden = false; $("bar").className = "bar run"; $("out").innerHTML = "";
+  const t0 = Date.now(), tm = setInterval(() => $("prog").textContent = `Analizando… ${Math.round((Date.now() - t0) / 1000)} s`, 500);
+  try {
+    const r = await fetch(API_BASE + "/api/analyze", {method: "POST", body: fd});
+    const j = await r.json().catch(() => null);
+    if (!r.ok) fallo(j && j.error ? `${j.error.mensaje} (${j.error.codigo})` : `Error del servidor (${r.status}).`);
+    else render(j);
+  } catch (e) { fallo("No se pudo conectar con el servidor de análisis. Si acaba de iniciar, espera unos segundos e inténtalo otra vez."); }
+  finally { clearInterval(tm); $("prog").textContent = ""; $("bar").hidden = true; $("run").disabled = !listo; }
+};
+</script>
+</body>
+</html>
