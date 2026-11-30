@@ -64,13 +64,18 @@ table{border-collapse:collapse;width:100%;font-size:.93rem}td,th{padding:.4rem .
 .edit{border-bottom:1px dashed var(--mute);padding:0 .2rem}
 footer{max-width:1040px;margin:0 auto;padding:1rem 1.2rem 2rem;color:var(--mute);font-size:.85rem}
 @media print{header,#entrada,.noprint,footer{display:none!important}body{background:#fff}details{break-inside:avoid}details>div{display:block}}
-.autor{display:flex;flex-direction:column;gap:.1rem;margin-bottom:1.3rem;padding-left:.8rem;border-left:4px solid var(--green)}.autor b{font-size:1.2rem;color:var(--navy)}.autor span{color:var(--mute)}</style>
+.autor{display:flex;flex-direction:column;gap:.1rem;margin-bottom:1.3rem;padding-left:.8rem;border-left:4px solid var(--green)}.autor b{font-size:1.2rem;color:var(--navy)}.autor span{color:var(--mute)}.gr{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.gr div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem}
+.gr b{color:var(--navy)}ol.steps{counter-reset:s;list-style:none;padding:0}ol.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.6rem .9rem .6rem 3rem;margin:.5rem 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:.8rem;top:.55rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--navy);color:#fff;text-align:center;font-size:.9rem;line-height:1.6rem}
+.demo{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.demo div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:8px;padding:.8rem 1rem}
+.demo div:nth-child(2){border-top-color:var(--alto)}.demo div:nth-child(3){border-top-color:var(--green)}.demo div:nth-child(4){border-top-color:#6f42c1}
+.demo p{margin:.3rem 0 .6rem;font-size:.92rem}.tbl{overflow-x:auto}</style>
 </head>
 <body>
 <header>
   <b>Analizador de calidad de código</b>
-  <a href="#inicio">Inicio</a><a href="investigacion.html">Investigación</a><a href="#analizador">Analizador</a>
-  <a href="#fundamentos">Fundamentos teóricos</a><a href="#tutorial">Tutorial y demostración</a><a href="#integrantes">Integrantes y docente</a>
+  <a href="#inicio">Inicio</a><a href="investigacion.html">Artículo</a><a href="#analizador">Analizador</a>
+  <a href="#fundamentos">Fundamentos teóricos</a><a href="#tutorial">Tutorial y demostración</a>
   <span id="estado" role="status">Conectando…</span>
 </header>
 <main>
@@ -83,10 +88,10 @@ footer{max-width:1040px;margin:0 auto;padding:1rem 1.2rem 2rem;color:var(--mute)
     <div><b>Errores</b>Sintaxis, nombres no definidos, tipos y vulnerabilidades detectables de forma estática.</div>
     <div><b>Malas prácticas</b>Duplicación, complejidad, nomenclatura, credenciales en el código y manejo de excepciones.</div>
   </div>
-  <a class="btn" href="#analizador">Probar el analizador</a> <a class="btn sec" href="investigacion.html">Leer la investigación</a>
+  <a class="btn" href="#analizador">Probar el analizador</a> <a class="btn sec" href="investigacion.html">Leer el artículo</a>
 </section>
 
-<section id="investigacion"><h2>Investigación</h2>
+<section id="articulo"><h2>Artículo</h2>
   <p class="lead">El artículo académico completo explica y sustenta la herramienta: problema, marco teórico, antecedentes, metodología, experimentos con cifras reales, discusión, conclusiones y referencias.</p><a class="btn" href="investigacion.html">Leer el artículo</a></section>
 
 <section id="analizador"><h2>Analizador de código</h2>
@@ -103,12 +108,55 @@ footer{max-width:1040px;margin:0 auto;padding:1rem 1.2rem 2rem;color:var(--mute)
   <div id="out" aria-live="polite"></div>
 </section>
 
-<section id="fundamentos"><h2>Fundamentos teóricos</h2><div class="msg info">Conceptos y herramientas utilizadas: próximamente en esta sección.</div></section>
-<section id="tutorial"><h2>Tutorial y demostración</h2><div class="msg info">Guía de uso y ejemplos en PHP, Java y Python: próximamente en esta sección.</div></section>
-<section id="integrantes"><h2>Integrantes y docente</h2>
-  <div class="panel"><p>Integrante: <b>Nicole Ximena Auqui Castilla</b> <span class="edit" contenteditable>[agregar otros integrantes, si los hay]</span></p>
-  <p>Curso: <b>Desarrollo Adaptativo de Software</b></p><p>Docente: <b>Carlos Alberto Janjachi Toribio</b></p>
-  <p>Universidad: <span class="edit" contenteditable>Nacional de Ingeniería (UNI)</span> · Facultad: <span class="edit" contenteditable>FIIS</span></p></div></section>
+<section id="fundamentos"><h2>Fundamentos teóricos</h2>
+  <p class="lead">Conceptos y tecnologías en que se apoya la herramienta. El desarrollo completo y las referencias están en el <a href="investigacion.html">artículo</a>.</p>
+  <div class="gr">
+    <div><b>Análisis estático y dinámico</b><br>El estático examina el código sin ejecutarlo (detecta una variable no definida antes de correr el programa). El dinámico observa la ejecución y necesita casos de prueba. Aquí se usa el estático, para no ejecutar nunca código ajeno.</div>
+    <div><b>Error y mala práctica</b><br>Un error puede causar un fallo o una vulnerabilidad (<code>eval(entrada)</code>). Una mala práctica funciona, pero encarece el mantenimiento (una contraseña escrita en el código, dos funciones casi idénticas).</div>
+    <div><b>Complejidad ciclomática</b><br>Cuenta los caminos independientes de un programa: v = e − n + 2p (McCabe, 1976). Cada <code>if</code> o bucle suma un camino; un valor alto exige más pruebas.</div>
+    <div><b>Árbol sintáctico (AST)</b><br>Representación del código como árbol de funciones, condiciones y expresiones. Permite medir anidamiento, nombres y duplicación sin depender del formato del texto.</div>
+    <div><b>Clean Code, DRY, KISS y SOLID</b><br>Nombres que expresan intención, no repetir lógica (DRY), preferir lo simple (KISS) y depender de interfaces y no de clases concretas (SOLID).</div>
+    <div><b>Indicios de IA</b><br>Rasgos medibles como comentarios que repiten el código o nombres genéricos. Son una estimación: el código humano puede tenerlos y el de IA puede no tenerlos.</div>
+  </div>
+  <h3>Herramientas por lenguaje</h3>
+  <div class="tbl"><table><tr><th>Lenguaje</th><th>Herramienta (versión)</th><th>Qué detecta</th></tr>
+  <tr><td rowspan="3">Python</td><td>Ruff 0.17.6</td><td>Nombres no definidos, variables sin usar, complejidad</td></tr>
+  <tr><td>Pylint 4.1.4</td><td>Miembros inexistentes, argumentos, convenciones de nombres</td></tr>
+  <tr><td>Bandit 1.9.4</td><td>Seguridad: <code>eval</code>, <code>pickle</code>, SQL armado con texto, contraseñas</td></tr>
+  <tr><td rowspan="3">PHP</td><td>php -l (8.3.6)</td><td>Errores de sintaxis</td></tr>
+  <tr><td>PHPStan 2.3.7</td><td>Funciones y variables no definidas, tipos</td></tr>
+  <tr><td>PHP_CodeSniffer 4.0.4</td><td>Complejidad, nomenclatura y código comentado (reglas seleccionadas)</td></tr>
+  <tr><td rowspan="4">Java</td><td>javac (21)</td><td>Errores de compilación y de tipos</td></tr>
+  <tr><td>SpotBugs 4.10.5</td><td>Posibles fallos en el bytecode (nulos, bucles infinitos)</td></tr>
+  <tr><td>PMD 7.30.0</td><td><code>catch</code> vacío, código sin uso, acoplamiento, complejidad</td></tr>
+  <tr><td>Checkstyle 14.4.0</td><td>Nomenclatura, números mágicos, documentación</td></tr></table></div>
+  <p class="meta">Además: reglas propias (credenciales, anidamiento, duplicación, nombres e inyección SQL en PHP y Java). Plataforma: Flask y gunicorn en un contenedor Docker en Render (backend), y GitHub Pages (esta página).</p>
+</section>
+<section id="tutorial"><h2>Tutorial y demostración</h2>
+  <h3>Cómo usar el analizador</h3>
+  <ol class="steps">
+    <li><b>Entra a la página.</b> La insignia de arriba dice «Servidor listo» cuando puedes analizar. Si dice «Iniciando…», espera hasta un minuto.</li>
+    <li><b>Elige el lenguaje:</b> Python, PHP o Java.</li>
+    <li><b>Pega el código o sube archivos</b> (<code>.py</code>, <code>.php</code>, <code>.java</code>). En Java, sube juntos los archivos que dependen entre sí.</li>
+    <li><b>Pulsa «Analizar código».</b> Verás el progreso y los segundos transcurridos.</li>
+    <li><b>Interpreta los indicios de IA:</b> porcentaje y nivel (bajo menor de 30, medio 30 a 59, alto desde 60), con los rasgos y las líneas que lo justifican. Es una estimación, no una prueba.</li>
+    <li><b>Interpreta los errores:</b> cada uno indica línea, gravedad (crítico, alto, medio o bajo) y posible consecuencia.</li>
+    <li><b>Interpreta las malas prácticas:</b> agrupadas por categoría (nomenclatura, duplicación, complejidad, manejo de excepciones…).</li>
+    <li><b>Revisa las recomendaciones:</b> abre cada hallazgo para ver la explicación y la recomendación.</li>
+    <li><b>Compara con el ejemplo corregido:</b> cada hallazgo incluye código sugerido para contrastarlo con el original.</li>
+    <li><b>Exporta el reporte:</b> el botón «Exportar a PDF» abre la impresión del navegador; elige «Guardar como PDF».</li>
+  </ol>
+  <p class="meta">El aviso azul «Contexto no disponible» significa que al archivo le faltan clases o módulos de los que depende; no es un error de tu código.</p>
+  <h3>Demostración con ejemplos</h3>
+  <p>Cada botón carga un programa de prueba en el analizador; luego pulsa «Analizar código».</p>
+  <div class="demo">
+    <div><b>Ejemplo 1 · PHP</b><p>Errores: variable no definida, función inexistente, división entre cero e inyección SQL con datos de <code>$_GET</code>.</p><button class="btn sec" data-p="corpus/php/php_errores.php" data-l="php">Cargar ejemplo</button></div>
+    <div><b>Ejemplo 2 · Java</b><p>Malas prácticas: credencial escrita en el código, nombres de una letra, anidamiento, método duplicado y <code>catch</code> vacío.</p><button class="btn sec" data-p="corpus/java/JavaMalasPracticas.java" data-l="java">Cargar ejemplo</button></div>
+    <div><b>Ejemplo 3 · Python</b><p>Malas prácticas: código duplicado, <code>except</code> sin tipo, anidamiento de 4 niveles y contraseña en el código.</p><button class="btn sec" data-p="corpus/python/py_malas_practicas.py" data-l="python">Cargar ejemplo</button></div>
+    <div><b>Ejemplo 4 · Indicios de IA</b><p>Python con un comentario sobre cada línea: da un indicio alto (72 %) por comentarios que repiten el código.</p><button class="btn sec" data-p="corpus/python/py_estilo_ia.py" data-l="python">Cargar ejemplo</button></div>
+  </div>
+  <p id="demomsg"></p>
+</section>
 </main>
 <footer id="vers"></footer>
 
@@ -205,6 +253,14 @@ $("run").onclick = async () => {
   } catch (e) { fallo("No se pudo conectar con el servidor de análisis. Si acaba de iniciar, espera unos segundos e inténtalo otra vez."); }
   finally { clearInterval(tm); $("prog").textContent = ""; $("bar").hidden = true; $("run").disabled = !listo; }
 };
+
+document.querySelectorAll(".demo button").forEach(b => b.onclick = async () => {
+  try {
+    const r = await fetch(b.dataset.p); if (!r.ok) throw new Error(r.status);
+    $("lang").value = b.dataset.l; $("code").value = await r.text(); $("files").value = ""; $("out").innerHTML = "";
+    location.hash = "analizador";
+  } catch (e) { $("demomsg").innerHTML = '<span class="msg err" style="display:block">No se pudo cargar el ejemplo. Abre la página desde su enlace de GitHub Pages (no como archivo local).</span>'; }
+});
 </script>
 </body>
 </html>
