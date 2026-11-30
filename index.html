@@ -70,7 +70,7 @@ footer{max-width:1040px;margin:0 auto;padding:1rem 1.2rem 2rem;color:var(--mute)
 <header>
   <b>Analizador de calidad de código</b>
   <a href="#inicio">Inicio</a><a href="investigacion.html">Investigación</a><a href="#analizador">Analizador</a>
-  <a href="#fundamentos">Fundamentos teóricos</a><a href="#tutorial">Tutorial y demostración</a>
+  <a href="#fundamentos">Fundamentos teóricos</a><a href="#tutorial">Modo de uso</a>
   <span id="estado" role="status">Conectando…</span>
 </header>
 <main>
@@ -102,8 +102,34 @@ footer{max-width:1040px;margin:0 auto;padding:1rem 1.2rem 2rem;color:var(--mute)
   <div id="out" aria-live="polite"></div>
 </section>
 
-<section id="fundamentos"><h2>Fundamentos teóricos</h2><div class="msg info">Conceptos y herramientas utilizadas: próximamente en esta sección.</div></section>
-<section id="tutorial"><h2>Tutorial y demostración</h2><div class="msg info">Guía de uso y ejemplos en PHP, Java y Python: próximamente en esta sección.</div></section>
+<section id="fundamentos"><h2>Fundamentos teóricos</h2>
+  <div class="mods" style="margin-top:1rem">
+    <div><b>Análisis estático</b>Examina el código sin ejecutarlo. Detecta errores de sintaxis, variables no definidas y patrones inseguros solo leyendo el texto del programa.</div>
+    <div style="border-color:var(--alto)"><b>Errores vs. malas prácticas</b>Un <b>error</b> puede causar un fallo o vulnerabilidad (<code>eval(entrada)</code>). Una <b>mala práctica</b> funciona, pero dificulta el mantenimiento (función de 60 líneas, contraseña en el código).</div>
+    <div style="border-color:var(--green)"><b>Indicios de IA</b>El código generado por modelos tiende a tener comentarios que repiten el código, nombres genéricos y estructura muy uniforme. El estimador mide esos rasgos; <b>no prueba autoría</b>.</div>
+  </div>
+  <div class="mods">
+    <div><b>Complejidad ciclomática</b>Número de caminos independientes en el programa (McCabe, 1976). Cada <code>if</code>, <code>for</code> o <code>while</code> suma 1. Valor &gt; 10 indica funciones difíciles de probar.</div>
+    <div style="border-color:var(--alto)"><b>DRY · KISS · Clean Code</b><b>DRY</b>: no repetir lógica. <b>KISS</b>: preferir lo simple. <b>Clean Code</b>: nombres que expresan intención. Dos funciones casi idénticas violan DRY.</div>
+    <div style="border-color:var(--green)"><b>Herramientas integradas</b>Python: Ruff, Pylint, Bandit. PHP: PHPStan, PHP_CodeSniffer. Java: javac, PMD, Checkstyle, SpotBugs. Más reglas propias para lo que las herramientas no cubren.</div>
+  </div>
+</section>
+<section id="tutorial"><h2>Modo de uso</h2>
+  <ol style="max-width:640px;line-height:2">
+    <li><b>Selecciona el lenguaje</b> — elige Python, PHP o Java según el archivo que vas a analizar.</li>
+    <li><b>Carga el código</b> — sube un archivo <code>.py</code>, <code>.php</code> o <code>.java</code>, o pega el código directamente en el área de texto. Puedes subir varios archivos a la vez (útil cuando una clase depende de otra).</li>
+    <li><b>Haz clic en «Analizar código»</b> — el servidor procesa el código con las herramientas de análisis estático. Si acaba de iniciar puede tardar hasta un minuto; el botón se habilita cuando el servidor responde.</li>
+    <li><b>Lee el resumen</b> — verás tres cifras: porcentaje de indicios de IA, número de errores y número de malas prácticas.</li>
+    <li><b>Expande cada hallazgo</b> — cada fila muestra el fragmento de código, una descripción del problema, la posible consecuencia y una recomendación de mejora.</li>
+    <li><b>Exporta el informe</b> — usa el botón «Exportar a PDF» al final de los resultados para guardar o imprimir el análisis.</li>
+  </ol>
+  <div class="mods" style="margin-top:1.4rem">
+    <div><b>🤖 Indicios de IA</b>Porcentaje del 0 al 100 con nivel bajo / medio / alto. Muestra los rasgos detectados (comentarios redundantes, nombres genéricos, uniformidad estructural) y sus limitaciones.</div>
+    <div style="border-color:var(--crit)"><b>🔴 Errores</b>Problemas que pueden causar fallos en ejecución o vulnerabilidades de seguridad. Ordenados por gravedad: crítico → alto → medio → bajo.</div>
+    <div style="border-color:var(--green)"><b>🟡 Malas prácticas</b>El código funciona, pero tiene problemas de diseño o mantenibilidad: duplicación, complejidad excesiva, credenciales en el código, manejo de excepciones vacío, etc.</div>
+  </div>
+  <p style="margin-top:1.2rem"><a class="btn" href="#analizador">Ir al analizador</a></p>
+</section>
 
 </main>
 <footer id="vers"></footer>
